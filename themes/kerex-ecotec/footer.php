@@ -69,7 +69,7 @@ $terms_url      = 'https://www.terex.com/en/terms-and-privacy/terms-of-use';
 			</ul>
 		</div>
 
-		<div id="about" class="footer-links">
+		<div class="footer-links">
 			<h2>About</h2>
 			<ul>
 				<li><a href="<?php echo esc_url( $front_page_url . '#about' ); ?>"><?php esc_html_e( '회사 소개', 'kerex-ecotec' ); ?></a></li>
