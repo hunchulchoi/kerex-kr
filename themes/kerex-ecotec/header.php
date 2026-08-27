@@ -21,7 +21,7 @@ $front_page_url = $front_page_id ? get_permalink( $front_page_id ) : home_url( '
 
 <header class="site-header">
 	<div class="container site-header__inner">
-		<a class="site-brand" href="<?php echo esc_url( $front_page_url ); ?>" rel="home">
+		<a class="site-brand site-brand--header" href="<?php echo esc_url( $front_page_url ); ?>" rel="home">
 			<img class="site-brand__logo site-brand__logo--desktop" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/ecotec-logo-all-white.png' ); ?>" alt="<?php esc_attr_e( 'Terex Ecotec', 'kerex-ecotec' ); ?>" width="300" height="57">
 			<img class="site-brand__logo site-brand__logo--mobile" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/ecotec-logo-full-colour.png' ); ?>" alt="" width="300" height="57">
 			<span class="screen-reader-text"><?php esc_html_e( 'Ecotec 홈', 'kerex-ecotec' ); ?></span>

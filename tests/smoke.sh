@@ -117,6 +117,8 @@ done
 test "$(grep -Fc '본 데모의 Terex Ecotec 브랜드 및 제품 이미지는 제안 시연 목적으로만 사용되었습니다. 운영 배포 전 딜러 계약상 상표·콘텐츠·미디어 사용 권한을 반드시 확인해야 합니다.' README.md)" -eq 1
 
 products_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/products/)"
+grep -q 'ecotec-logo-all-white.png' <<<"$products_html"
+grep -q 'class="mobile-bottom-navigation"' <<<"$products_html"
 grep -q '제품 라인업' <<<"$products_html"
 grep -q 'data-filter="all"' <<<"$products_html"
 grep -q 'id="filter-status"' <<<"$products_html"
@@ -171,13 +173,14 @@ grep -q '^\.family-card__media::after {' themes/kerex-ecotec/assets/css/componen
 grep -A5 '^\.family-card__media::after {' themes/kerex-ecotec/assets/css/components.css | grep -q 'linear-gradient'
 grep -A5 '^\.product-family-card:hover \.circle-arrow {' themes/kerex-ecotec/assets/css/components.css | grep -q 'translateX(0.25rem)'
 grep -A3 '^\.home-video {' themes/kerex-ecotec/assets/css/components.css | grep -q 'background: #464648;'
-grep -q '^\.home \.container {' themes/kerex-ecotec/assets/css/components.css
-! grep -A4 '^\.home \.container {' themes/kerex-ecotec/assets/css/components.css | grep -q '73.75rem'
+! grep -A4 '^\.container {' themes/kerex-ecotec/assets/css/components.css | grep -q '73.75rem'
 grep -q 'background: var(--color-green);' themes/kerex-ecotec/assets/css/components.css
 grep -q 'height: 3.5rem;' themes/kerex-ecotec/assets/css/components.css
 grep -q '^\.mobile-bottom-navigation {' themes/kerex-ecotec/assets/css/components.css
-grep -A3 '^  \.home \.main-navigation \.primary-menu {' themes/kerex-ecotec/assets/css/components.css | grep -q 'background: transparent;'
-grep -A4 '^\.home \.site-brand {' themes/kerex-ecotec/assets/css/components.css | grep -q 'left: 2rem;'
+grep -A3 '^  \.navigation-ready \.main-navigation \.primary-menu {' themes/kerex-ecotec/assets/css/components.css | grep -q 'background: transparent;'
+grep -A4 '^\.site-brand--header {' themes/kerex-ecotec/assets/css/components.css | grep -q 'left: 2rem;'
+! grep -q '\.home \.' themes/kerex-ecotec/assets/css/components.css
+grep -A4 '^\.container {' themes/kerex-ecotec/assets/css/components.css | grep -q 'max-width: 120rem;'
 grep -q 'URLSearchParams' themes/kerex-ecotec/assets/js/product-filter.js
 grep -q 'allowedFamilies.has' themes/kerex-ecotec/assets/js/product-filter.js
 grep -q 'add_query_arg' themes/kerex-ecotec/front-page.php
