@@ -1,0 +1,50 @@
+<?php
+/**
+ * Theme supports and public assets.
+ *
+ * @package Kerex_Ecotec
+ */
+
+/**
+ * Returns a stable cache-busting version for theme assets.
+ */
+function kerex_asset_version(): string {
+	$style = get_stylesheet_directory() . '/style.css';
+
+	return (string) ( file_exists( $style ) ? filemtime( $style ) : wp_get_theme()->get( 'Version' ) );
+}
+
+/**
+ * Configures WordPress support provided by the theme.
+ */
+function kerex_theme_setup(): void {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'editor-styles' );
+	add_theme_support(
+		'html5',
+		array( 'comment-form', 'comment-list', 'gallery', 'caption', 'script', 'style' )
+	);
+	add_image_size( 'ke-hero', 1600, 900, true );
+	add_editor_style( 'assets/css/components.css' );
+	register_nav_menus(
+		array(
+			'primary' => __( '기본 메뉴', 'kerex-ecotec' ),
+			'footer'  => __( '푸터 메뉴', 'kerex-ecotec' ),
+		)
+	);
+}
+add_action( 'after_setup_theme', 'kerex_theme_setup' );
+
+/**
+ * Enqueues theme presentation assets.
+ */
+function kerex_enqueue_assets(): void {
+	$version = kerex_asset_version();
+
+	wp_enqueue_style( 'kerex-ecotec', get_stylesheet_uri(), array(), $version );
+	wp_enqueue_style( 'kerex-components', get_template_directory_uri() . '/assets/css/components.css', array( 'kerex-ecotec' ), $version );
+	wp_enqueue_script( 'kerex-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), $version, true );
+	wp_enqueue_script( 'kerex-product-filter', get_template_directory_uri() . '/assets/js/product-filter.js', array(), $version, true );
+}
+add_action( 'wp_enqueue_scripts', 'kerex_enqueue_assets' );

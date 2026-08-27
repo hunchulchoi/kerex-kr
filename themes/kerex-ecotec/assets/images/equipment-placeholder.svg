@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">장비 이미지 준비 중</title>
+  <desc id="description">Terex Ecotec 장비 이미지를 준비하고 있습니다.</desc>
+  <rect width="1200" height="675" fill="#111111"/>
+  <path d="M360 430h480l-55-130H470z" fill="#7ac143"/>
+  <circle cx="490" cy="475" r="45" fill="#e6e6e6"/>
+  <circle cx="710" cy="475" r="45" fill="#e6e6e6"/>
+  <text x="600" y="585" fill="#ffffff" font-family="Arial, sans-serif" font-size="36" text-anchor="middle">TEREX ECOTEC KOREA</text>
+</svg>
