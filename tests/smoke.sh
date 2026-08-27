@@ -77,3 +77,25 @@ for image_source_url in "${image_source_urls[@]}"; do
 	test "$(grep -Fc "$image_source_url" README.md)" -eq 1
 done
 test "$(grep -Fc '본 데모의 Terex Ecotec 브랜드 및 제품 이미지는 제안 시연 목적으로만 사용되었습니다. 운영 배포 전 딜러 계약상 상표·콘텐츠·미디어 사용 권한을 반드시 확인해야 합니다.' README.md)" -eq 1
+
+products_html="$(curl --fail --silent -H 'Host: kerex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/products/)"
+grep -q '장비 라인업' <<<"$products_html"
+grep -q 'data-filter="all"' <<<"$products_html"
+grep -q 'id="filter-status"' <<<"$products_html"
+grep -q 'aria-live="polite"' <<<"$products_html"
+grep -q 'href="#main-content"' <<<"$products_html"
+grep -q '<main id="main-content"' <<<"$products_html"
+grep -q 'data-filter="shredding"' <<<"$products_html"
+grep -q 'data-filter="screening"' <<<"$products_html"
+grep -q 'data-filter="handling"' <<<"$products_html"
+grep -q 'data-filter="conveying"' <<<"$products_html"
+grep -q 'data-filter="separating"' <<<"$products_html"
+grep -q '>전체<' <<<"$products_html"
+grep -q '>파쇄<' <<<"$products_html"
+grep -q '>선별<' <<<"$products_html"
+grep -q '>핸들링<' <<<"$products_html"
+grep -q '>이송<' <<<"$products_html"
+grep -q '>분리<' <<<"$products_html"
+test "$(grep -o 'class="equipment-card' <<<"$products_html" | wc -l)" -eq 5
+test "$(grep -o 'data-family="[^"]*"' <<<"$products_html" | wc -l)" -eq 5
+test -z "$(grep -oE 'id="[^"]+"' <<<"$products_html" | sort | uniq -d)"

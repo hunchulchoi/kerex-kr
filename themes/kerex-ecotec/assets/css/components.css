@@ -652,6 +652,117 @@ a {
   padding-block: clamp(3rem, 7vw, 6rem) 2rem;
 }
 
+.product-archive__header {
+  padding-block: clamp(3rem, 7vw, 6rem) 2rem;
+  color: var(--color-white);
+  background: var(--color-black);
+}
+
+.product-archive__header .eyebrow {
+  color: var(--color-green);
+}
+
+.product-archive__header .section-heading {
+  max-width: none;
+}
+
+.product-archive__header p:last-child {
+  max-width: 42rem;
+  color: var(--color-gray-100);
+}
+
+.product-archive__content {
+  background: var(--color-gray-50);
+}
+
+.product-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.product-filter {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-gray-500);
+  color: var(--color-black);
+  background: var(--color-white);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.product-filter[aria-pressed="true"],
+.product-filter:hover {
+  border-color: var(--color-black);
+  color: var(--color-white);
+  background: var(--color-black);
+}
+
+.filter-status {
+  min-height: 1.65em;
+  margin-block: 1.5rem;
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+}
+
+.equipment-card {
+  min-width: 0;
+  background: var(--color-white);
+  box-shadow: 0 0.35rem 1.25rem rgb(17 17 17 / 8%);
+}
+
+.equipment-card__image {
+  display: block;
+  overflow: hidden;
+  background: var(--color-gray-100);
+}
+
+.equipment-card__image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.equipment-card:hover .equipment-card__image img {
+  transform: scale(1.025);
+}
+
+.equipment-card__body {
+  --stack-space: 0.85rem;
+  padding: 1.25rem;
+}
+
+.equipment-card__body h2,
+.equipment-card__body p {
+  margin: 0;
+}
+
+.equipment-card__body h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.equipment-card__body p:not(.equipment-card__family) {
+  color: var(--color-gray-700);
+  font-size: 0.9375rem;
+}
+
+.equipment-card__family {
+  color: var(--color-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .site-main > article,
 .site-main > .empty-state {
   padding-block-end: 3rem;
