@@ -55,8 +55,8 @@ foreach ( $products_query->posts as $product ) {
 	}
 }
 ?>
-<main id="home" class="site-main home-page">
-	<section class="home-hero" aria-labelledby="home-hero-title">
+<main id="main-content" class="site-main home-page">
+	<section id="home" class="home-hero" aria-labelledby="home-hero-title">
 		<img class="home-hero__image" src="<?php echo esc_url( $assets_url . '/hero-ecotec.webp' ); ?>" alt="<?php esc_attr_e( '재활용 현장에서 작업 중인 Ecotec TXS 350 장비', 'kerex-ecotec' ); ?>" width="1920" height="1080" fetchpriority="high">
 		<div class="home-hero__overlay" aria-hidden="true"></div>
 		<div class="container home-hero__content stack">

@@ -35,6 +35,8 @@ fi
 docker compose run --rm wpcli user delete seed-viewer --yes >/dev/null
 home_html="$(curl --fail --silent -H 'Host: kerex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/)"
 grep -q 'class="skip-link' <<<"$home_html"
+grep -q 'href="#main-content"' <<<"$home_html"
+grep -q '<main id="main-content"' <<<"$home_html"
 grep -q 'id="site-navigation"' <<<"$home_html"
 grep -q 'aria-expanded="false"' <<<"$home_html"
 grep -q 'aria-controls="primary-menu"' <<<"$home_html"
@@ -55,9 +57,23 @@ grep -q '제품 라인업' <<<"$home_html"
 grep -q 'Phoenix 2100T의 현장 성능' <<<"$home_html"
 test "$(grep -o 'class="product-family-card' <<<"$home_html" | wc -l)" -eq 5
 test "$(grep -o 'id="about"' <<<"$home_html" | wc -l)" -eq 1
-grep -q '<main id="home"' <<<"$home_html"
+grep -q '<section id="home"' <<<"$home_html"
 grep -q '<section id="about"' <<<"$home_html"
 grep -q '<section id="products"' <<<"$home_html"
 grep -q '<section id="video"' <<<"$home_html"
 grep -q 'id="support"' <<<"$home_html"
 grep -q 'href="https://kerex.devfor.link/#about"' <<<"$home_html"
+
+image_source_urls=(
+	'https://www.terex.com/images/librariesprovider6/default-album/txs-350_hero-image.tmb-1920x.jpg?sfvrsn=7361eecf_6'
+	'https://www.terex.com/images/librariesprovider6/default-album/tds-v20-card-image.png?sfvrsn=115d9686_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/phoenix-3300-card-image.png?sfvrsn=2439e186_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/twh_220_01-(2).png?sfvrsn=d3955214_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/tsc-80t-card-image.png?sfvrsn=89fac527_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/tms-320-card-image.png?sfvrsn=6385bdb_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/phoenix-2100t-hero-image75f4e9a14ccc4100b757c62605fd4c56.tmb-1920x.png?sfvrsn=58edb8b4_9'
+)
+for image_source_url in "${image_source_urls[@]}"; do
+	test "$(grep -Fc "$image_source_url" README.md)" -eq 1
+done
+test "$(grep -Fc '본 데모의 Terex Ecotec 브랜드 및 제품 이미지는 제안 시연 목적으로만 사용되었습니다. 운영 배포 전 딜러 계약상 상표·콘텐츠·미디어 사용 권한을 반드시 확인해야 합니다.' README.md)" -eq 1
