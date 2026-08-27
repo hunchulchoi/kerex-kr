@@ -872,6 +872,11 @@ a {
   margin-inline: auto;
 }
 
+.product-detail > article {
+  width: 100%;
+  margin-inline: 0;
+}
+
 .page-header {
   padding-block: clamp(3rem, 7vw, 6rem) 2rem;
 }

@@ -181,6 +181,7 @@ grep -A3 '^  \.navigation-ready \.main-navigation \.primary-menu {' themes/kerex
 grep -A4 '^\.site-brand--header {' themes/kerex-ecotec/assets/css/components.css | grep -q 'left: 2rem;'
 ! grep -q '\.home \.' themes/kerex-ecotec/assets/css/components.css
 grep -A4 '^\.container {' themes/kerex-ecotec/assets/css/components.css | grep -q 'max-width: 120rem;'
+grep -A3 '^\.product-detail > article {' themes/kerex-ecotec/assets/css/components.css | grep -q 'width: 100%;'
 grep -q 'URLSearchParams' themes/kerex-ecotec/assets/js/product-filter.js
 grep -q 'allowedFamilies.has' themes/kerex-ecotec/assets/js/product-filter.js
 grep -q 'add_query_arg' themes/kerex-ecotec/front-page.php
