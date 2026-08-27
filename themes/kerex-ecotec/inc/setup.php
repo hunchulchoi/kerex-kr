@@ -44,5 +44,6 @@ function kerex_enqueue_assets(): void {
 	wp_enqueue_style( 'kerex-components', get_template_directory_uri() . '/assets/css/components.css', array( 'kerex-ecotec' ), kerex_asset_version( 'assets/css/components.css' ) );
 	wp_enqueue_script( 'kerex-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), kerex_asset_version( 'assets/js/navigation.js' ), true );
 	wp_enqueue_script( 'kerex-product-filter', get_template_directory_uri() . '/assets/js/product-filter.js', array(), kerex_asset_version( 'assets/js/product-filter.js' ), true );
+	wp_enqueue_script( 'kerex-video-modal', get_template_directory_uri() . '/assets/js/video-modal.js', array(), kerex_asset_version( 'assets/js/video-modal.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'kerex_enqueue_assets' );

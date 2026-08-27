@@ -79,9 +79,9 @@ class Kerex_Seed_Command {
 		$family_names = array(
 			'shredding'  => '파쇄 장비',
 			'screening'  => '선별 장비',
-			'handling'   => '폐기물 핸들링 장비',
-			'conveying'  => '이송 장비',
-			'separating' => '분리 장비',
+			'handling'   => '폐기물 핸들러',
+			'conveying'  => '이송 및 적치 컨베이어',
+			'separating' => '금속 분리 장비',
 		);
 		$family_ids = array();
 
@@ -283,6 +283,7 @@ HTML;
 			array(
 				'home'     => array( 'title' => '홈', 'object_id' => $home_id, 'object' => 'page', 'type' => 'post_type' ),
 				'products' => array( 'title' => '제품', 'url' => home_url( '/products/' ) ),
+				'applications' => array( 'title' => '적용 분야', 'url' => home_url( '/#applications' ) ),
 				'about'    => array( 'title' => '회사 소개', 'url' => home_url( '/#about' ) ),
 				'support'  => array( 'title' => '문의', 'url' => home_url( '/#support' ) ),
 			)

@@ -18,11 +18,12 @@ docker compose run --rm wpcli eval '$id=wp_insert_post(array("post_type"=>"ke_pr
 docker compose run --rm wpcli eval '$legacy=get_page_by_path("tc-424x",OBJECT,"ke_product"); if (!$legacy) { $result=wp_insert_post(array("post_type"=>"ke_product","post_status"=>"publish","post_title"=>"TC 424X","post_name"=>"tc-424x"),true); exit(is_wp_error($result) ? 1 : 0); }'
 docker compose run --rm wpcli kerex seed
 docker compose run --rm wpcli kerex seed
+docker compose run --rm wpcli option update blogname 'Ecotec 한국어 안내'
 docker compose run --rm wpcli eval '$product_images=array("tbg-630"=>"product-tbg-630.png","phoenix-2100t"=>"product-phoenix-2100t.png","twh-220"=>"product-handling.webp","tsc-80t"=>"product-conveying.webp","tms-320"=>"product-separating.webp"); foreach ($product_images as $slug=>$image) { $product=get_page_by_path($slug,OBJECT,"ke_product"); if (!$product || has_post_thumbnail($product->ID)) { exit(1); } $markup=kerex_equipment_image($product->ID); if (!str_contains($markup,$image) || str_contains($markup,"equipment-placeholder.svg")) { exit(1); } } exit(0);'
 test "$(docker compose run --rm wpcli option get home | tr -d '\r')" = 'https://terex.devfor.link'
 test "$(docker compose run --rm wpcli option get siteurl | tr -d '\r')" = 'https://terex.devfor.link'
 site_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/)"
-grep -q 'TEREX ECOTEC KOREA' <<<"$site_html"
+grep -q 'Ecotec 한국어 안내' <<<"$site_html"
 test "$(docker compose run --rm wpcli post list --post_type=ke_product --format=count | tr -d '\r')" = '5'
 test "$(docker compose run --rm wpcli term list ke_product_family --format=count | tr -d '\r')" = '5'
 docker compose run --rm wpcli option get page_on_front | grep -Eq '^[1-9][0-9]*$'
@@ -48,23 +49,43 @@ grep -q '<h2>제품</h2>' <<<"$home_html"
 grep -q '<h2>적용 분야</h2>' <<<"$home_html"
 grep -q '<h2>고객 지원</h2>' <<<"$home_html"
 grep -q '<h2>회사 소개</h2>' <<<"$home_html"
-grep -q "$(date +%Y) TEREX ECOTEC KOREA" <<<"$home_html"
+grep -q "$(date +%Y) Terex Corporation" <<<"$home_html"
 grep -q '모든 권리 보유.' <<<"$home_html"
-grep -q 'Ecotec 장비 한국어 안내' <<<"$home_html"
-grep -q '가까운 Ecotec 딜러와 상담하세요.' <<<"$home_html"
+! grep -q 'Terex Ecotec Korea' <<<"$home_html"
+grep -q '가까운 딜러를 찾으시나요?' <<<"$home_html"
 grep -q '개인정보 처리방침' <<<"$home_html"
 grep -q '이용약관' <<<"$home_html"
 grep -q 'href="https://www.terex.com/ecotec/en/find-a-dealer" target="_blank" rel="noopener noreferrer"' <<<"$home_html"
 grep -q 'href="https://www.terex.com/en/terms-and-privacy/privacy-policy" target="_blank" rel="noopener noreferrer"' <<<"$home_html"
 grep -q 'href="https://www.terex.com/en/terms-and-privacy/terms-of-use" target="_blank" rel="noopener noreferrer"' <<<"$home_html"
-grep -q '폐기물을 가치 있는 자원으로' <<<"$home_html"
+! grep -q '친환경 재활용 솔루션의 글로벌 리더' <<<"$home_html"
+! grep -q '전문가와 상담하기' <<<"$home_html"
+grep -q 'hero-ecotec.webp' <<<"$home_html"
+grep -q 'hero-ecotec-mobile-425.jpg' <<<"$home_html"
 grep -q 'Ecotec에 오신 것을 환영합니다' <<<"$home_html"
 grep -q '제품 라인업' <<<"$home_html"
-grep -q 'Phoenix 2100T의 현장 성능' <<<"$home_html"
+grep -q 'Phoenix 2100T 실제 가동 영상' <<<"$home_html"
 grep -q '목재 가공·바이오매스·재활용 장비의 설계 및 제조 분야를 선도합니다.' <<<"$home_html"
-grep -q '높은 처리량과 효율, 낮은 운영비, 우수한 정비성' <<<"$home_html"
-grep -q '퇴비, 바이오매스, 토양, 임목·조경 폐기물, 건설·철거 폐기물 및 골재를 정밀하게 선별' <<<"$home_html"
+grep -q '폐기물 핸들러(Waste Handler), 금속 분리기 및 모바일 컨베이어' <<<"$home_html"
+grep -q '높은 처리량과 효율, 낮은 운영비, 손쉬운 유지보수' <<<"$home_html"
+grep -q 'ecotec-tbg-530t.png' <<<"$home_html"
 test "$(grep -o 'class="product-family-card' <<<"$home_html" | wc -l)" -eq 5
+test "$(grep -o 'class="product-range-title-card' <<<"$home_html" | wc -l)" -eq 1
+grep -q 'class="site-brand__logo"' <<<"$home_html"
+grep -q 'ecotec-logo-full-colour.png' <<<"$home_html"
+grep -q '>적용 분야<' <<<"$home_html"
+grep -q 'class="video-modal"' <<<"$home_html"
+grep -q 'role="dialog"' <<<"$home_html"
+grep -q 'data-video-modal-open' <<<"$home_html"
+grep -q 'youtube-logo.png' <<<"$home_html"
+grep -q '지금 구독하기' <<<"$home_html"
+grep -q 'https://www.youtube.com/user/TerexEnviroEquip' <<<"$home_html"
+grep -q 'https://www.terex.com/ecotec/en/support/parts' <<<"$home_html"
+grep -q 'https://www.terex.com/ecotec/en/support/warranty' <<<"$home_html"
+grep -q 'https://www.terex.com/ecotec/en/sitemap-links/support/t-link-telematics' <<<"$home_html"
+grep -q 'https://www.terex.com/ecotec/en/terms-privacy/preferences' <<<"$home_html"
+grep -q 'https://www.terex.com/ecotec/en/terms-privacy/sitemap' <<<"$home_html"
+grep -q 'https://www.terex.com/ecotec/en/terms-privacy/cookie-notice' <<<"$home_html"
 test "$(grep -o 'id="about"' <<<"$home_html" | wc -l)" -eq 1
 grep -q '<section id="home"' <<<"$home_html"
 grep -q '<section id="about"' <<<"$home_html"
@@ -107,9 +128,9 @@ grep -q 'data-filter="separating"' <<<"$products_html"
 grep -q '>전체<' <<<"$products_html"
 grep -q '>파쇄<' <<<"$products_html"
 grep -q '>선별<' <<<"$products_html"
-grep -q '>폐기물 핸들링<' <<<"$products_html"
-grep -q '>이송<' <<<"$products_html"
-grep -q '>분리<' <<<"$products_html"
+grep -q '>폐기물 핸들러<' <<<"$products_html"
+grep -q '>이송 및 적치 컨베이어<' <<<"$products_html"
+grep -q '>금속 분리 장비<' <<<"$products_html"
 test "$(grep -o '<article class="equipment-card' <<<"$products_html" | wc -l)" -eq 5
 test "$(grep -o 'data-family="[^"]*"' <<<"$products_html" | wc -l)" -eq 5
 test -z "$(grep -oE 'id="[^"]+"' <<<"$products_html" | sort | uniq -d)"
@@ -147,6 +168,8 @@ grep -q 'allowedFamilies.has' themes/kerex-ecotec/assets/js/product-filter.js
 grep -q 'add_query_arg' themes/kerex-ecotec/front-page.php
 grep -q 'cleanup_conditional_product' tests/smoke.sh
 grep -q 'filemtime( \$asset )' themes/kerex-ecotec/inc/setup.php
+grep -q "kerex-video-modal" themes/kerex-ecotec/inc/setup.php
+grep -q 'Escape' themes/kerex-ecotec/assets/js/video-modal.js
 
 empty_product_id=''
 cleanup_conditional_product() {

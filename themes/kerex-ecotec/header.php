@@ -20,17 +20,10 @@ $front_page_url = $front_page_id ? get_permalink( $front_page_id ) : home_url( '
 <a class="skip-link screen-reader-text" href="#main-content"><?php esc_html_e( '본문으로 바로가기', 'kerex-ecotec' ); ?></a>
 
 <header class="site-header">
-	<div class="utility-bar">
-		<div class="container utility-bar__inner">
-			<p><?php esc_html_e( 'Ecotec 장비 한국어 안내', 'kerex-ecotec' ); ?></p>
-			<a href="<?php echo esc_url( $front_page_url . '#support' ); ?>"><?php esc_html_e( '고객 지원', 'kerex-ecotec' ); ?></a>
-		</div>
-	</div>
-
 	<div class="container site-header__inner">
 		<a class="site-brand" href="<?php echo esc_url( $front_page_url ); ?>" rel="home">
-			<span class="site-brand__terex">TEREX</span>
-			<span class="site-brand__ecotec">ECOTEC KOREA</span>
+			<img class="site-brand__logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/ecotec-logo-full-colour.png' ); ?>" alt="<?php esc_attr_e( 'Terex Ecotec', 'kerex-ecotec' ); ?>" width="300" height="57">
+			<span class="screen-reader-text"><?php esc_html_e( 'Ecotec 홈', 'kerex-ecotec' ); ?></span>
 		</a>
 
 		<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( '기본 메뉴', 'kerex-ecotec' ); ?>">

@@ -5,8 +5,8 @@ node <<'NODE'
 const fs = require('fs');
 
 const svg = fs.readFileSync('themes/kerex-ecotec/assets/images/equipment-placeholder.svg', 'utf8');
-if (!/<desc\b[^>]*>[^<]*TEREX ECOTEC KOREA[^<]*<\/desc>/.test(svg)) {
-  throw new Error('The placeholder SVG description must identify TEREX ECOTEC KOREA exactly.');
+if (!/<desc\b[^>]*>[^<]*Ecotec 장비[^<]*<\/desc>/.test(svg)) {
+  throw new Error('The placeholder SVG description must identify Ecotec equipment.');
 }
 
 const template = fs.readFileSync('themes/kerex-ecotec/index.php', 'utf8');

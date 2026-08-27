@@ -26,14 +26,14 @@ $family_config = array(
 		'image' => 'product-handling.webp',
 		'height' => 260,
 	),
-	'separating' => array(
-		'label' => 'SEPARATING',
-		'image' => 'product-separating.webp',
-		'height' => 390,
-	),
 	'conveying'  => array(
 		'label' => 'CONVEYING',
 		'image' => 'product-conveying.webp',
+		'height' => 390,
+	),
+	'separating' => array(
+		'label' => 'SEPARATING',
+		'image' => 'product-separating.webp',
 		'height' => 390,
 	),
 );
@@ -56,45 +56,36 @@ foreach ( $products_query->posts as $product ) {
 }
 ?>
 <main id="main-content" class="site-main home-page">
-	<section id="home" class="home-hero" aria-labelledby="home-hero-title">
-		<img class="home-hero__image" src="<?php echo esc_url( $assets_url . '/hero-ecotec.webp' ); ?>" alt="<?php esc_attr_e( '재활용 현장에서 작업 중인 Ecotec TXS 350 장비', 'kerex-ecotec' ); ?>" width="1920" height="1080" fetchpriority="high">
-		<div class="home-hero__overlay" aria-hidden="true"></div>
-		<div class="container home-hero__content stack">
-			<p class="eyebrow"><?php esc_html_e( 'SHREDDING · SCREENING · HANDLING · SEPARATING · CONVEYING', 'kerex-ecotec' ); ?></p>
-			<h1 id="home-hero-title"><?php esc_html_e( '폐기물을 가치 있는 자원으로', 'kerex-ecotec' ); ?></h1>
-			<p><?php esc_html_e( '목재, 바이오매스, 폐기물 재활용 현장을 위한 검증된 이동식 장비 솔루션을 만나보세요.', 'kerex-ecotec' ); ?></p>
-			<div class="cluster home-hero__actions">
-				<a class="button" href="#products"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></a>
-				<a class="button button--outline-light" href="#support"><?php esc_html_e( '전문가와 상담하기', 'kerex-ecotec' ); ?></a>
-			</div>
-		</div>
+	<section id="home" class="home-hero" aria-label="<?php esc_attr_e( 'Ecotec TXS 350', 'kerex-ecotec' ); ?>">
+		<picture>
+			<source media="(max-width: 899px)" srcset="<?php echo esc_url( $assets_url . '/hero-ecotec-mobile-425.jpg' ); ?> 425w, <?php echo esc_url( $assets_url . '/hero-ecotec-mobile-768.jpg' ); ?> 768w, <?php echo esc_url( $assets_url . '/hero-ecotec-mobile.jpg' ); ?> 1024w" sizes="100vw">
+			<img class="home-hero__image" src="<?php echo esc_url( $assets_url . '/hero-ecotec.webp' ); ?>" alt="<?php esc_attr_e( '재활용 현장에서 작업 중인 Ecotec TXS 350 장비', 'kerex-ecotec' ); ?>" width="1920" height="1080" fetchpriority="high">
+		</picture>
 	</section>
 
 	<section id="about" class="section home-intro" aria-labelledby="home-intro-title">
 		<div class="container home-intro__grid">
-			<div class="home-intro__media">
-				<img src="<?php echo esc_url( $assets_url . '/product-shredding.webp' ); ?>" alt="<?php esc_attr_e( 'Ecotec 파쇄 장비', 'kerex-ecotec' ); ?>" width="462" height="390" loading="lazy">
-			</div>
 			<div class="stack home-intro__copy">
 				<p class="eyebrow"><?php esc_html_e( 'SHREDDING · SCREENING · HANDLING · SEPARATING · CONVEYING', 'kerex-ecotec' ); ?></p>
 				<h2 id="home-intro-title" class="section-heading"><?php esc_html_e( 'Ecotec에 오신 것을 환영합니다', 'kerex-ecotec' ); ?></h2>
-				<p><?php esc_html_e( 'Ecotec은 목재 가공·바이오매스·재활용 장비의 설계 및 제조 분야를 선도합니다. 현장의 요구를 바탕으로 개발한 제품군은 저속·중속·고속 파쇄기부터 트롬멜 및 재활용 스크린, 폐기물 핸들러, 금속 분리기와 컨베이어까지 폭넓게 구성됩니다.', 'kerex-ecotec' ); ?></p>
-				<p><?php esc_html_e( '혁신적인 장비는 높은 처리량과 효율, 낮은 운영비, 우수한 정비성을 제공해 각 작업 환경에 알맞은 솔루션을 선택하도록 돕습니다.', 'kerex-ecotec' ); ?></p>
+				<div class="home-intro__body">
+					<p><?php esc_html_e( 'Ecotec은 목재 가공·바이오매스·재활용 장비의 설계 및 제조 분야를 선도합니다. 현장의 요구를 바탕으로 개발한 제품군은 저속·중속·고속 파쇄기부터 트롬멜 및 재활용 스크린, 폐기물 핸들러(Waste Handler), 금속 분리기 및 모바일 컨베이어까지 폭넓게 구성됩니다.', 'kerex-ecotec' ); ?></p>
+					<p><?php esc_html_e( '혁신적인 장비는 높은 처리량과 효율, 낮은 운영비, 손쉬운 유지보수를 제공하므로 사용자는 작업 용도에 맞는 장비를 선택할 수 있습니다.', 'kerex-ecotec' ); ?></p>
+				</div>
+			</div>
+			<div class="home-intro__media">
+				<img src="<?php echo esc_url( $assets_url . '/ecotec-tbg-530t.png' ); ?>" alt="<?php esc_attr_e( 'Ecotec TBG 530T 고속 파쇄기', 'kerex-ecotec' ); ?>" width="1920" height="1080" loading="lazy">
 			</div>
 		</div>
 	</section>
 
 	<section id="products" class="section product-families" aria-labelledby="product-families-title">
+		<span id="applications" class="anchor-target" aria-hidden="true"></span>
 		<div class="container">
-			<div class="product-families__heading">
-				<div>
-					<p class="eyebrow"><?php esc_html_e( 'PRODUCT RANGE', 'kerex-ecotec' ); ?></p>
-					<h2 id="product-families-title" class="section-heading"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></h2>
-				</div>
-				<a class="text-link" href="<?php echo esc_url( $products_url ); ?>"><?php esc_html_e( '모든 장비 보기', 'kerex-ecotec' ); ?> <span aria-hidden="true">→</span></a>
-			</div>
-
 			<div class="product-family-grid">
+				<a class="product-range-title-card" href="<?php echo esc_url( $products_url ); ?>">
+					<h2 id="product-families-title"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></h2>
+				</a>
 				<?php foreach ( $family_config as $family_slug => $family ) : ?>
 					<?php
 					$term = get_term_by( 'slug', $family_slug, 'ke_product_family' );
@@ -111,12 +102,8 @@ foreach ( $products_query->posts as $product ) {
 							<img src="<?php echo esc_url( $assets_url . '/' . $family['image'] ); ?>" alt="<?php echo esc_attr( $term->name ); ?>" width="462" height="<?php echo esc_attr( (string) $family['height'] ); ?>" loading="lazy">
 						</span>
 						<span class="family-card__body">
-							<span class="family-card__label"><?php echo esc_html( $family['label'] ); ?></span>
 							<strong><?php echo esc_html( $term->name ); ?></strong>
-							<?php if ( $product ) : ?>
-								<span class="family-card__example"><?php echo esc_html( get_the_title( $product ) ); ?></span>
-							<?php endif; ?>
-							<span class="family-card__action"><?php esc_html_e( '제품군 살펴보기', 'kerex-ecotec' ); ?> <span aria-hidden="true">→</span></span>
+							<span class="family-card__action"><?php esc_html_e( '제품군 살펴보기', 'kerex-ecotec' ); ?> <span class="circle-arrow" aria-hidden="true">→</span></span>
 						</span>
 					</a>
 				<?php endforeach; ?>
@@ -126,21 +113,29 @@ foreach ( $products_query->posts as $product ) {
 
 	<section id="video" class="section home-video" aria-labelledby="home-video-title">
 		<div class="container home-video__grid">
+			<h2 id="home-video-title"><?php esc_html_e( 'Phoenix 2100T 실제 가동 영상', 'kerex-ecotec' ); ?></h2>
 			<div class="home-video__media">
-				<img src="<?php echo esc_url( $assets_url . '/phoenix-video.webp' ); ?>" alt="<?php esc_attr_e( '작업 현장의 Phoenix 2100T 트롬멜 스크린', 'kerex-ecotec' ); ?>" width="1920" height="1060" loading="lazy">
-				<a class="home-video__play" href="https://www.youtube.com/watch?v=9e2AUw0VRN0" target="_blank" rel="noopener noreferrer">
+				<img src="<?php echo esc_url( $assets_url . '/phoenix-video.webp' ); ?>" alt="<?php esc_attr_e( '작업 현장의 Phoenix 2100T 트롬멜 스크린', 'kerex-ecotec' ); ?>" width="1920" height="1060">
+				<button class="home-video__play" type="button" data-video-modal-open data-video-src="https://www.youtube-nocookie.com/embed/9e2AUw0VRN0?autoplay=1">
 					<span aria-hidden="true">▶</span>
-					<span class="screen-reader-text"><?php esc_html_e( 'Phoenix 2100T 영상 보기 (새 창)', 'kerex-ecotec' ); ?></span>
-				</a>
+					<span class="screen-reader-text"><?php esc_html_e( 'Phoenix 2100T 영상 재생', 'kerex-ecotec' ); ?></span>
+				</button>
 			</div>
-			<div class="stack home-video__copy">
-				<p class="eyebrow"><?php esc_html_e( 'WATCH IN ACTION', 'kerex-ecotec' ); ?></p>
-				<h2 id="home-video-title"><?php esc_html_e( 'Phoenix 2100T의 현장 성능', 'kerex-ecotec' ); ?></h2>
-				<p><?php esc_html_e( '퇴비, 바이오매스, 토양, 임목·조경 폐기물, 건설·철거 폐기물 및 골재를 정밀하게 선별하는 트랙 장착형 트롬멜 스크린을 영상으로 확인하세요.', 'kerex-ecotec' ); ?></p>
-				<a class="text-link text-link--light" href="https://www.youtube.com/watch?v=9e2AUw0VRN0" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '영상 보기', 'kerex-ecotec' ); ?> <span aria-hidden="true">→</span><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a>
+			<div class="youtube-subscribe">
+				<img src="<?php echo esc_url( $assets_url . '/youtube-logo.png' ); ?>" width="150" height="43" alt="YouTube">
+				<p><?php esc_html_e( '전 세계 다양한 산업과 작업 현장에서 가동 중인 Ecotec 장비 영상을 보려면 YouTube 채널을 구독하세요.', 'kerex-ecotec' ); ?></p>
+				<a class="button" href="https://www.youtube.com/user/TerexEnviroEquip" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '지금 구독하기', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a>
 			</div>
 		</div>
 	</section>
+
+	<div class="video-modal" hidden aria-hidden="true">
+		<div class="video-modal__backdrop" data-video-modal-close></div>
+		<div class="video-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+			<div class="video-modal__header"><h2 id="video-modal-title"><?php esc_html_e( 'Phoenix 2100T 실제 가동 영상', 'kerex-ecotec' ); ?></h2><button type="button" class="video-modal__close" data-video-modal-close aria-label="<?php esc_attr_e( '영상 닫기', 'kerex-ecotec' ); ?>">×</button></div>
+			<div class="video-modal__frame"><iframe title="<?php esc_attr_e( 'Phoenix 2100T 실제 가동 영상', 'kerex-ecotec' ); ?>" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+		</div>
+	</div>
 </main>
 <?php
 get_footer();
