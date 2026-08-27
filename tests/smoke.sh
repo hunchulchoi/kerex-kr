@@ -64,10 +64,11 @@ grep -q 'hero-ecotec.webp' <<<"$home_html"
 grep -q 'hero-ecotec-mobile-425.jpg' <<<"$home_html"
 grep -q 'Ecotec에 오신 것을 환영합니다' <<<"$home_html"
 grep -q '제품 라인업' <<<"$home_html"
-grep -q 'Phoenix 2100T 실제 가동 영상' <<<"$home_html"
+grep -q 'Phoenix 2100T 현장 작업 영상' <<<"$home_html"
 grep -q '목재 가공·바이오매스·재활용 장비의 설계 및 제조 분야를 선도합니다.' <<<"$home_html"
-grep -q '폐기물 핸들러(Waste Handler), 금속 분리기 및 모바일 컨베이어' <<<"$home_html"
-grep -q '높은 처리량과 효율, 낮은 운영비, 손쉬운 유지보수' <<<"$home_html"
+grep -q '폐기물 핸들러, 금속 선별기 및 모바일 컨베이어' <<<"$home_html"
+grep -q '뛰어난 정비성을 제공하여 현장 작업 조건에 최적화된 장비를 선택할 수 있습니다.' <<<"$home_html"
+! grep -q 'Waste Handler' <<<"$home_html"
 grep -q 'ecotec-tbg-530t.png' <<<"$home_html"
 test "$(grep -o 'class="product-family-card' <<<"$home_html" | wc -l)" -eq 5
 test "$(grep -o 'class="product-range-title-card' <<<"$home_html" | wc -l)" -eq 1
@@ -130,7 +131,7 @@ grep -q '>파쇄<' <<<"$products_html"
 grep -q '>선별<' <<<"$products_html"
 grep -q '>폐기물 핸들러<' <<<"$products_html"
 grep -q '>이송 및 적치 컨베이어<' <<<"$products_html"
-grep -q '>금속 분리 장비<' <<<"$products_html"
+grep -q '>선별 및 금속 분리 장비<' <<<"$products_html"
 test "$(grep -o '<article class="equipment-card' <<<"$products_html" | wc -l)" -eq 5
 test "$(grep -o 'data-family="[^"]*"' <<<"$products_html" | wc -l)" -eq 5
 test -z "$(grep -oE 'id="[^"]+"' <<<"$products_html" | sort | uniq -d)"
@@ -163,6 +164,11 @@ grep -q 'min-width: 0;' themes/kerex-ecotec/assets/css/components.css
 grep -q -- '--color-green-accessible:' themes/kerex-ecotec/assets/css/components.css
 grep -A5 '^\.eyebrow {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: var(--color-green-accessible);'
 grep -A5 '^\.equipment-card__family {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: var(--color-green-accessible);'
+grep -A4 '^\.home-intro__body {' themes/kerex-ecotec/assets/css/components.css | grep -q 'border-left: 3px solid var(--color-green);'
+grep -q '^\.family-card__media::after {' themes/kerex-ecotec/assets/css/components.css
+grep -A5 '^\.family-card__media::after {' themes/kerex-ecotec/assets/css/components.css | grep -q 'linear-gradient'
+grep -A5 '^\.product-family-card:hover \.circle-arrow {' themes/kerex-ecotec/assets/css/components.css | grep -q 'translateX(0.25rem)'
+grep -A3 '^\.home-video {' themes/kerex-ecotec/assets/css/components.css | grep -q 'background: #464648;'
 grep -q 'URLSearchParams' themes/kerex-ecotec/assets/js/product-filter.js
 grep -q 'allowedFamilies.has' themes/kerex-ecotec/assets/js/product-filter.js
 grep -q 'add_query_arg' themes/kerex-ecotec/front-page.php

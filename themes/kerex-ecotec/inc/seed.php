@@ -81,7 +81,7 @@ class Kerex_Seed_Command {
 			'screening'  => '선별 장비',
 			'handling'   => '폐기물 핸들러',
 			'conveying'  => '이송 및 적치 컨베이어',
-			'separating' => '금속 분리 장비',
+			'separating' => '선별 및 금속 분리 장비',
 		);
 		$family_ids = array();
 

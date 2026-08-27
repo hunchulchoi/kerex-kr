@@ -577,10 +577,19 @@ a {
 }
 
 .family-card__media {
+  position: relative;
   display: block;
   flex: 0 0 auto;
   overflow: hidden;
   background: var(--color-gray-100);
+}
+
+.family-card__media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 65%, rgb(231 233 229 / 60%) 80%, var(--color-gray-100) 100%);
+  content: "";
+  pointer-events: none;
 }
 
 .family-card__media img {
