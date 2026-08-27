@@ -11,7 +11,7 @@ $filters = array(
 	'all'        => __( '전체', 'kerex-ecotec' ),
 	'shredding'  => __( '파쇄', 'kerex-ecotec' ),
 	'screening'  => __( '선별', 'kerex-ecotec' ),
-	'handling'   => __( '핸들링', 'kerex-ecotec' ),
+	'handling'   => __( '폐기물 핸들링', 'kerex-ecotec' ),
 	'conveying'  => __( '이송', 'kerex-ecotec' ),
 	'separating' => __( '분리', 'kerex-ecotec' ),
 );
@@ -21,7 +21,7 @@ $products = kerex_product_list();
 	<header class="product-archive__header">
 		<div class="container stack">
 			<p class="eyebrow"><?php esc_html_e( 'EQUIPMENT RANGE', 'kerex-ecotec' ); ?></p>
-			<h1 class="section-heading"><?php esc_html_e( '장비 라인업', 'kerex-ecotec' ); ?></h1>
+			<h1 class="section-heading"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></h1>
 			<p><?php esc_html_e( '재활용 현장의 공정과 처리량에 맞는 Ecotec 장비를 살펴보세요.', 'kerex-ecotec' ); ?></p>
 		</div>
 	</header>
@@ -34,7 +34,7 @@ $products = kerex_product_list();
 					<button class="product-filter" type="button" data-filter="<?php echo esc_attr( $slug ); ?>" aria-pressed="<?php echo esc_attr( 'all' === $slug ? 'true' : 'false' ); ?>"><?php echo esc_html( $label ); ?></button>
 				<?php endforeach; ?>
 			</div>
-			<p id="filter-status" class="filter-status" aria-live="polite"><?php echo esc_html( sprintf( _n( '%d개의 장비가 표시되었습니다.', '%d개의 장비가 표시되었습니다.', $products->post_count, 'kerex-ecotec' ), $products->post_count ) ); ?></p>
+			<p id="filter-status" class="filter-status" aria-live="polite"><?php echo esc_html( sprintf( _n( '장비 %d대가 표시되었습니다.', '장비 %d대가 표시되었습니다.', $products->post_count, 'kerex-ecotec' ), $products->post_count ) ); ?></p>
 
 			<?php if ( $products->have_posts() ) : ?>
 				<div class="equipment-grid">

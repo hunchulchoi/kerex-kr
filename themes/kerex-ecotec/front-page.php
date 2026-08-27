@@ -78,8 +78,8 @@ foreach ( $products_query->posts as $product ) {
 			<div class="stack home-intro__copy">
 				<p class="eyebrow"><?php esc_html_e( 'SHREDDING · SCREENING · HANDLING · SEPARATING · CONVEYING', 'kerex-ecotec' ); ?></p>
 				<h2 id="home-intro-title" class="section-heading"><?php esc_html_e( 'Ecotec에 오신 것을 환영합니다', 'kerex-ecotec' ); ?></h2>
-				<p><?php esc_html_e( 'Ecotec은 목재 가공, 바이오매스 및 재활용 장비의 설계와 제조를 선도합니다. 현장의 요구를 바탕으로 개발한 제품군은 저속·중속·고속 파쇄기부터 트롬멜 및 재활용 스크린, 폐기물 핸들러, 금속 분리기와 컨베이어까지 폭넓게 구성됩니다.', 'kerex-ecotec' ); ?></p>
-				<p><?php esc_html_e( '혁신적인 장비는 높은 생산 효율, 낮은 운영 비용과 편리한 유지보수를 제공해 각 작업 환경에 알맞은 솔루션을 선택하도록 돕습니다.', 'kerex-ecotec' ); ?></p>
+				<p><?php esc_html_e( 'Ecotec은 목재 가공·바이오매스·재활용 장비의 설계 및 제조 분야를 선도합니다. 현장의 요구를 바탕으로 개발한 제품군은 저속·중속·고속 파쇄기부터 트롬멜 및 재활용 스크린, 폐기물 핸들러, 금속 분리기와 컨베이어까지 폭넓게 구성됩니다.', 'kerex-ecotec' ); ?></p>
+				<p><?php esc_html_e( '혁신적인 장비는 높은 처리량과 효율, 낮은 운영비, 우수한 정비성을 제공해 각 작업 환경에 알맞은 솔루션을 선택하도록 돕습니다.', 'kerex-ecotec' ); ?></p>
 			</div>
 		</div>
 	</section>
@@ -137,7 +137,7 @@ foreach ( $products_query->posts as $product ) {
 			<div class="stack home-video__copy">
 				<p class="eyebrow"><?php esc_html_e( 'WATCH IN ACTION', 'kerex-ecotec' ); ?></p>
 				<h2 id="home-video-title"><?php esc_html_e( 'Phoenix 2100T의 현장 성능', 'kerex-ecotec' ); ?></h2>
-				<p><?php esc_html_e( '까다로운 재활용 원료에서도 높은 처리량과 정밀한 선별을 제공하는 트랙형 트롬멜 스크린을 영상으로 확인하세요.', 'kerex-ecotec' ); ?></p>
+				<p><?php esc_html_e( '퇴비, 바이오매스, 토양, 임목·조경 폐기물, 건설·철거 폐기물 및 골재를 정밀하게 선별하는 트랙 장착형 트롬멜 스크린을 영상으로 확인하세요.', 'kerex-ecotec' ); ?></p>
 				<a class="text-link text-link--light" href="https://www.youtube.com/watch?v=9e2AUw0VRN0" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '영상 보기', 'kerex-ecotec' ); ?> <span aria-hidden="true">→</span><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a>
 			</div>
 		</div>

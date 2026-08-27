@@ -79,7 +79,7 @@ class Kerex_Seed_Command {
 		$family_names = array(
 			'shredding'  => '파쇄 장비',
 			'screening'  => '선별 장비',
-			'handling'   => '핸들링 장비',
+			'handling'   => '폐기물 핸들링 장비',
 			'conveying'  => '이송 장비',
 			'separating' => '분리 장비',
 		);
@@ -107,12 +107,14 @@ class Kerex_Seed_Command {
 	 * @param array<string,int> $family_ids Term IDs keyed by family slug.
 	 */
 	private function seed_products( array $family_ids ): void {
+		$this->migrate_product_slug( 'tc-424x', 'tsc-80t' );
+
 		$products = array(
 			array(
 				'slug'        => 'tbg-630',
 				'title'       => 'TBG 630',
 				'family'      => 'shredding',
-				'description' => '대용량 목재와 녹색 폐기물을 균일하게 파쇄하는 견고한 저속 파쇄기입니다.',
+				'description' => '중대형 바이오매스 및 임목·조경 폐기물 처리 현장을 위한 고성능 고속 파쇄기로, 높은 생산성과 편리한 정비성을 제공합니다.',
 			),
 			array(
 				'slug'         => 'phoenix-2100t',
@@ -120,39 +122,39 @@ class Kerex_Seed_Command {
 				'family'       => 'screening',
 				'description'  => '까다로운 재활용 현장에서도 높은 처리량과 정밀한 선별을 제공하는 트랙형 트롬멜 스크린입니다.',
 				'specs'        => array(
-					array( 'label' => '최대 처리 용량', 'value' => 'Up to 250 tph' ),
-					array( 'label' => '트롬멜 직경', 'value' => '1.95 m' ),
-					array( 'label' => '스크린 길이', 'value' => '6.1 m' ),
-					array( 'label' => '총 중량', 'value' => '27,500 kg' ),
+					array( 'label' => '드럼 직경', 'value' => '1.94 m' ),
+					array( 'label' => '드럼 길이', 'value' => '6.45 m' ),
+					array( 'label' => '장비 중량', 'value' => '31,000 kg (옵션에 따라 상이)' ),
 				),
 				'features'     => array(
 					'대형 투입 호퍼와 고성능 트롬멜이 연속 작업에서 안정적인 처리량을 제공합니다.',
-					'트랙형 하부 구조로 현장 이동과 설치가 빠르며 원격 제어 운전이 가능합니다.',
-					'넓은 점검 동선과 유압식 접근 장치로 일상 정비 시간을 줄였습니다.',
+					'독립형 트랙 서브프레임으로 현장 기동성이 뛰어나며, 180° 방사형 미세물 컨베이어를 운전 중 원격 제어할 수 있습니다.',
+					'측면 드럼 접근 구조와 스윙아웃 엔진 크래들로 지상에서 일상 점검과 정비를 편리하게 수행할 수 있습니다.',
 				),
 				'applications' => array(
-					'건설 및 철거 폐기물 선별',
-					'퇴비, 토양 및 바이오매스 처리',
-					'생활 폐기물과 상업 폐기물 재활용',
+					'퇴비·바이오매스·토양 선별',
+					'임목·조경 폐기물 및 건설·철거(C&D) 폐기물 선별',
+					'골재 선별',
 				),
+				'brochure_url' => 'https://www.terex.com/docs/librariesprovider6/default-document-library/phoenix-2100t_brochure_web_en_r0.pdf?sfvrsn=39528475_1',
 			),
 			array(
 				'slug'        => 'twh-220',
 				'title'       => 'TWH 220',
 				'family'      => 'handling',
-				'description' => '재활용 자재를 빠르고 정밀하게 적재·분류하는 이동식 머티리얼 핸들러입니다.',
+				'description' => '콤팩트한 차체와 뛰어난 기동성·출력을 갖춘 이동식 폐기물 핸들러입니다.',
 			),
 			array(
-				'slug'        => 'tc-424x',
-				'title'       => 'TC 424X',
+				'slug'        => 'tsc-80t',
+				'title'       => 'TSC 80T',
 				'family'      => 'conveying',
-				'description' => '현장 재취급을 줄이고 안정적인 스톡파일을 만드는 트랙형 이송 컨베이어입니다.',
+				'description' => '현장 내 휠로더 사용과 자재 재취급을 줄이면서 대용량 스톡파일을 형성하는 Ecotec 트랙 장착형 컨베이어입니다.',
 			),
 			array(
 				'slug'        => 'tms-320',
 				'title'       => 'TMS 320',
 				'family'      => 'separating',
-				'description' => '혼합 폐기물에서 유가 자원을 효율적으로 분리하는 이동식 분리 시스템입니다.',
+				'description' => '희토류 드럼 자석과 와전류 선별기를 이용해 혼합 폐기물에서 철·비철 금속을 효율적으로 회수하는 이동식 금속 선별기입니다.',
 			),
 		);
 
@@ -177,7 +179,42 @@ class Kerex_Seed_Command {
 			update_post_meta( $post_id, '_ke_specs', $product['specs'] ?? array() );
 			update_post_meta( $post_id, '_ke_features', $product['features'] ?? array() );
 			update_post_meta( $post_id, '_ke_applications', $product['applications'] ?? array() );
-			update_post_meta( $post_id, '_ke_brochure_url', '' );
+			update_post_meta( $post_id, '_ke_brochure_url', $product['brochure_url'] ?? '' );
+		}
+	}
+
+	/**
+	 * Moves a seed-owned legacy product to its corrected canonical slug.
+	 *
+	 * @param string $legacy_slug Previous product slug.
+	 * @param string $canonical_slug Corrected product slug.
+	 */
+	private function migrate_product_slug( string $legacy_slug, string $canonical_slug ): void {
+		$legacy_product    = get_page_by_path( $legacy_slug, OBJECT, 'ke_product' );
+		$canonical_product = get_page_by_path( $canonical_slug, OBJECT, 'ke_product' );
+
+		if ( ! $legacy_product instanceof WP_Post ) {
+			return;
+		}
+
+		if ( $canonical_product instanceof WP_Post ) {
+			if ( ! wp_delete_post( $legacy_product->ID, true ) ) {
+				WP_CLI::error( 'Could not remove the legacy Ecotec product.' );
+			}
+
+			return;
+		}
+
+		$result = wp_update_post(
+			array(
+				'ID'        => $legacy_product->ID,
+				'post_name' => $canonical_slug,
+			),
+			true
+		);
+
+		if ( is_wp_error( $result ) ) {
+			WP_CLI::error( $result->get_error_message() );
 		}
 	}
 
@@ -187,9 +224,9 @@ class Kerex_Seed_Command {
 	private function seed_home_page(): int {
 		$content = <<<'HTML'
 <h2>Ecotec에 오신 것을 환영합니다</h2>
-<p>Terex Ecotec은 폐기물을 가치 있는 자원으로 바꾸는 파쇄, 선별, 핸들링, 이송 및 분리 장비를 제공합니다.</p>
+<p>Terex Ecotec은 폐기물을 가치 있는 자원으로 바꾸는 파쇄, 선별, 폐기물 핸들링, 이송 및 분리 장비를 제공합니다.</p>
 <h2>제품 라인업</h2>
-<p>검증된 다섯 가지 장비군으로 다양한 재활용 현장에 맞는 생산적인 솔루션을 만나보세요.</p>
+<p>검증된 다섯 가지 장비군으로 다양한 재활용 현장의 생산성을 높이는 솔루션을 만나보세요.</p>
 HTML;
 
 		return $this->upsert_post(

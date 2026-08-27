@@ -22,7 +22,7 @@ $front_page_url = $front_page_id ? get_permalink( $front_page_id ) : home_url( '
 <header class="site-header">
 	<div class="utility-bar">
 		<div class="container utility-bar__inner">
-			<p><?php esc_html_e( '대한민국 공식 Ecotec 장비 안내', 'kerex-ecotec' ); ?></p>
+			<p><?php esc_html_e( 'Ecotec 장비 한국어 안내', 'kerex-ecotec' ); ?></p>
 			<a href="<?php echo esc_url( $front_page_url . '#support' ); ?>"><?php esc_html_e( '고객 지원', 'kerex-ecotec' ); ?></a>
 		</div>
 	</div>

@@ -110,7 +110,7 @@ function kerex_render_product_meta_box( WP_Post $post ): void {
 	?>
 	<p>
 		<label for="ke_specs"><strong><?php esc_html_e( '사양', 'kerex-ecotec' ); ?></strong></label><br>
-		<textarea class="widefat" id="ke_specs" name="ke_specs" rows="6" placeholder="<?php esc_attr_e( '처리 용량|Up to 250 tph', 'kerex-ecotec' ); ?>"><?php echo esc_textarea( implode( "\n", $specification_lines ) ); ?></textarea>
+		<textarea class="widefat" id="ke_specs" name="ke_specs" rows="6" placeholder="<?php esc_attr_e( '드럼 직경|1.94 m', 'kerex-ecotec' ); ?>"><?php echo esc_textarea( implode( "\n", $specification_lines ) ); ?></textarea>
 		<span class="description"><?php esc_html_e( '한 줄에 “항목|값” 형식으로 입력하세요.', 'kerex-ecotec' ); ?></span>
 	</p>
 	<p>

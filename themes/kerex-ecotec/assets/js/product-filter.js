@@ -26,7 +26,7 @@
 			button.setAttribute('aria-pressed', String(button.dataset.filter === family));
 		});
 
-		status.textContent = visibleCount + '개의 장비가 표시되었습니다.';
+		status.textContent = '장비 ' + visibleCount + '대가 표시되었습니다.';
 	};
 
 	buttons.forEach(function (button) {

@@ -17,11 +17,11 @@ $terms_url      = 'https://www.terex.com/en/terms-and-privacy/terms-of-use';
 		<div>
 			<p class="eyebrow"><?php esc_html_e( 'LOCAL EXPERTISE', 'kerex-ecotec' ); ?></p>
 			<h2 id="dealer-cta-title"><?php esc_html_e( '가까운 Ecotec 딜러 찾기', 'kerex-ecotec' ); ?></h2>
-			<p><?php esc_html_e( '장비 선택부터 현장 지원까지 국내 전문가와 상담하세요.', 'kerex-ecotec' ); ?></p>
+			<p><?php esc_html_e( '장비 선택부터 현장 지원까지 가까운 Ecotec 딜러와 상담하세요.', 'kerex-ecotec' ); ?></p>
 		</div>
 		<div class="cluster dealer-cta__actions">
-			<a class="button button--dark" href="<?php echo esc_url( $dealer_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '공식 딜러 찾기', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a>
-			<a class="dealer-cta__secondary" href="<?php echo esc_url( $products_url ? $products_url : home_url( '/products/' ) ); ?>"><?php esc_html_e( '장비 라인업 보기', 'kerex-ecotec' ); ?></a>
+			<a class="button button--dark" href="<?php echo esc_url( $dealer_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '딜러 찾기', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a>
+			<a class="dealer-cta__secondary" href="<?php echo esc_url( $products_url ? $products_url : home_url( '/products/' ) ); ?>"><?php esc_html_e( '제품 라인업 보기', 'kerex-ecotec' ); ?></a>
 		</div>
 	</div>
 </aside>
@@ -37,7 +37,7 @@ $terms_url      = 'https://www.terex.com/en/terms-and-privacy/terms-of-use';
 		</div>
 
 		<nav class="footer-navigation" aria-label="<?php esc_attr_e( '푸터 메뉴', 'kerex-ecotec' ); ?>">
-			<h2>Products</h2>
+			<h2><?php esc_html_e( '제품', 'kerex-ecotec' ); ?></h2>
 			<?php
 			wp_nav_menu(
 				array(
@@ -53,7 +53,7 @@ $terms_url      = 'https://www.terex.com/en/terms-and-privacy/terms-of-use';
 		</nav>
 
 		<div class="footer-links">
-			<h2>Applications</h2>
+			<h2><?php esc_html_e( '적용 분야', 'kerex-ecotec' ); ?></h2>
 			<ul>
 				<li><a href="<?php echo esc_url( $products_url ? $products_url : home_url( '/products/' ) ); ?>"><?php esc_html_e( '폐기물 재활용', 'kerex-ecotec' ); ?></a></li>
 				<li><a href="<?php echo esc_url( $products_url ? $products_url : home_url( '/products/' ) ); ?>"><?php esc_html_e( '바이오매스 처리', 'kerex-ecotec' ); ?></a></li>
@@ -62,7 +62,7 @@ $terms_url      = 'https://www.terex.com/en/terms-and-privacy/terms-of-use';
 		</div>
 
 		<div class="footer-links">
-			<h2>Support</h2>
+			<h2><?php esc_html_e( '고객 지원', 'kerex-ecotec' ); ?></h2>
 			<ul>
 				<li><a href="<?php echo esc_url( $front_page_url . '#support' ); ?>"><?php esc_html_e( '딜러 안내', 'kerex-ecotec' ); ?></a></li>
 				<li><a href="<?php echo esc_url( $front_page_url . '#support' ); ?>"><?php esc_html_e( '고객 지원', 'kerex-ecotec' ); ?></a></li>
@@ -70,7 +70,7 @@ $terms_url      = 'https://www.terex.com/en/terms-and-privacy/terms-of-use';
 		</div>
 
 		<div class="footer-links">
-			<h2>About</h2>
+			<h2><?php esc_html_e( '회사 소개', 'kerex-ecotec' ); ?></h2>
 			<ul>
 				<li><a href="<?php echo esc_url( $front_page_url . '#about' ); ?>"><?php esc_html_e( '회사 소개', 'kerex-ecotec' ); ?></a></li>
 				<li><a href="<?php echo esc_url( $front_page_url ); ?>"><?php esc_html_e( 'TEREX ECOTEC KOREA', 'kerex-ecotec' ); ?></a></li>
@@ -79,10 +79,10 @@ $terms_url      = 'https://www.terex.com/en/terms-and-privacy/terms-of-use';
 	</div>
 
 	<div id="site-legal" class="container site-footer__legal">
-		<p>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> TEREX ECOTEC KOREA. <?php esc_html_e( 'All rights reserved.', 'kerex-ecotec' ); ?></p>
+		<p>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> TEREX ECOTEC KOREA. <?php esc_html_e( '모든 권리 보유.', 'kerex-ecotec' ); ?></p>
 		<ul>
-			<li><a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '개인정보 처리 안내', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a></li>
-			<li><a href="<?php echo esc_url( $terms_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '이용 조건', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a></li>
+			<li><a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '개인정보 처리방침', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a></li>
+			<li><a href="<?php echo esc_url( $terms_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '이용약관', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a></li>
 		</ul>
 	</div>
 </footer>
