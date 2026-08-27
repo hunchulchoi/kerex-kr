@@ -1,5 +1,6 @@
 :root {
   --color-green: #7ac143;
+  --color-green-accessible: #477d1f;
   --color-black: #111111;
   --color-white: #ffffff;
   --color-gray-50: #f6f7f5;
@@ -132,7 +133,7 @@ a {
 
 .eyebrow {
   margin: 0 0 0.75rem;
-  color: var(--color-green);
+  color: var(--color-green-accessible);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -399,6 +400,15 @@ a {
   color: var(--color-green);
 }
 
+.home-video .eyebrow,
+.product-hero .eyebrow,
+.product-archive__header .eyebrow,
+.site-footer .eyebrow,
+.footer-navigation h2,
+.footer-links h2 {
+  color: var(--color-green);
+}
+
 .home-hero h1 {
   max-width: 11ch;
   margin: 0;
@@ -547,7 +557,7 @@ a {
 
 .family-card__label {
   margin-bottom: 0.75rem;
-  color: #477d1f;
+  color: var(--color-green-accessible);
   font-size: 0.6875rem;
   font-weight: 900;
   letter-spacing: 0.12em;
@@ -658,10 +668,6 @@ a {
   background: var(--color-black);
 }
 
-.product-archive__header .eyebrow {
-  color: var(--color-green);
-}
-
 .product-archive__header .section-heading {
   max-width: none;
 }
@@ -756,7 +762,7 @@ a {
 }
 
 .equipment-card__family {
-  color: var(--color-green);
+  color: var(--color-green-accessible);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -985,7 +991,6 @@ a {
 .footer-navigation h2,
 .footer-links h2 {
   margin: 0 0 1rem;
-  color: var(--color-green);
   font-size: 0.8125rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;

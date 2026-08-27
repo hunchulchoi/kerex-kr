@@ -30,3 +30,11 @@
 - Added the official local TBG 630 and Phoenix 2100T PNG assets (67 KB and 53 KB), updated their fallback mappings, and documented their exact source URLs.
 - Updated the admin editing workflow labels to **장비** and **장비 분류**.
 - Package, ZIP-path, asset-size, shell syntax, JavaScript syntax, README, and static mapping checks passed. Docker-backed smoke remains blocked by denied Docker socket access in this worker.
+
+## Final whole-branch fixes
+
+- Product-family cards now link to the product archive with an allowlisted `family` query parameter; JavaScript applies that filter on load while the no-JavaScript archive remains unfiltered.
+- Added an accessible green token for small text on light surfaces, retaining bright green overrides on dark surfaces.
+- Expanded fresh-host Traefik documentation, clarified direct `8081` backend verification, and documented local WebP and PNG imagery.
+- Asset cache versions now use the mtime of each stylesheet or script, and the conditional smoke product is protected by an ID-validated EXIT cleanup trap.
+- Compose config, container PHP lint, full smoke test, shell syntax, Node syntax, package checks, static assertions, and `git diff --check` passed. Browser testing remains assigned to the controller.

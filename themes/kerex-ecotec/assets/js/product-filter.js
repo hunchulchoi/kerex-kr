@@ -4,6 +4,9 @@
 	const buttons = document.querySelectorAll('.product-filter[data-filter]');
 	const cards = document.querySelectorAll('.equipment-card[data-family]');
 	const status = document.getElementById('filter-status');
+	const allowedFamilies = new Set(Array.from(buttons, function (button) {
+		return button.dataset.filter;
+	}));
 
 	if (!buttons.length || !cards.length || !status) {
 		return;
@@ -34,4 +37,10 @@
 			applyFilter(button.dataset.filter);
 		});
 	});
+
+	const requestedFamily = new URLSearchParams(window.location.search).get('family');
+
+	if (requestedFamily && allowedFamilies.has(requestedFamily)) {
+		applyFilter(requestedFamily);
+	}
 }());

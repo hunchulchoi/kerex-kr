@@ -8,10 +8,10 @@
 /**
  * Returns a stable cache-busting version for theme assets.
  */
-function kerex_asset_version(): string {
-	$style = get_stylesheet_directory() . '/style.css';
+function kerex_asset_version( string $asset_path ): string {
+	$asset = get_template_directory() . '/' . ltrim( $asset_path, '/' );
 
-	return (string) ( file_exists( $style ) ? filemtime( $style ) : wp_get_theme()->get( 'Version' ) );
+	return (string) ( file_exists( $asset ) ? filemtime( $asset ) : wp_get_theme()->get( 'Version' ) );
 }
 
 /**
@@ -40,11 +40,9 @@ add_action( 'after_setup_theme', 'kerex_theme_setup' );
  * Enqueues theme presentation assets.
  */
 function kerex_enqueue_assets(): void {
-	$version = kerex_asset_version();
-
-	wp_enqueue_style( 'kerex-ecotec', get_stylesheet_uri(), array(), $version );
-	wp_enqueue_style( 'kerex-components', get_template_directory_uri() . '/assets/css/components.css', array( 'kerex-ecotec' ), $version );
-	wp_enqueue_script( 'kerex-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), $version, true );
-	wp_enqueue_script( 'kerex-product-filter', get_template_directory_uri() . '/assets/js/product-filter.js', array(), $version, true );
+	wp_enqueue_style( 'kerex-ecotec', get_stylesheet_uri(), array(), kerex_asset_version( 'style.css' ) );
+	wp_enqueue_style( 'kerex-components', get_template_directory_uri() . '/assets/css/components.css', array( 'kerex-ecotec' ), kerex_asset_version( 'assets/css/components.css' ) );
+	wp_enqueue_script( 'kerex-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), kerex_asset_version( 'assets/js/navigation.js' ), true );
+	wp_enqueue_script( 'kerex-product-filter', get_template_directory_uri() . '/assets/js/product-filter.js', array(), kerex_asset_version( 'assets/js/product-filter.js' ), true );
 }
 add_action( 'wp_enqueue_scripts', 'kerex_enqueue_assets' );

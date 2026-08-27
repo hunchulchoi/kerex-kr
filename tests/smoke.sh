@@ -72,6 +72,9 @@ grep -q '<section id="products"' <<<"$home_html"
 grep -q '<section id="video"' <<<"$home_html"
 grep -q 'id="support"' <<<"$home_html"
 grep -q 'href="https://terex.devfor.link/#about"' <<<"$home_html"
+for family in shredding screening handling conveying separating; do
+	grep -q "href=\"https://terex.devfor.link/products/?family=${family}\"" <<<"$home_html"
+done
 
 image_source_urls=(
 	'https://www.terex.com/images/librariesprovider6/default-album/txs-350_hero-image.tmb-1920x.jpg?sfvrsn=7361eecf_6'
@@ -136,6 +139,22 @@ grep -q 'href="#main-content"' <<<"$detail_html"
 grep -q '<main id="main-content"' <<<"$detail_html"
 grep -q 'overflow-wrap: anywhere;' themes/kerex-ecotec/assets/css/components.css
 grep -q 'min-width: 0;' themes/kerex-ecotec/assets/css/components.css
+grep -q -- '--color-green-accessible:' themes/kerex-ecotec/assets/css/components.css
+grep -A5 '^\.eyebrow {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: var(--color-green-accessible);'
+grep -A5 '^\.equipment-card__family {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: var(--color-green-accessible);'
+grep -q 'URLSearchParams' themes/kerex-ecotec/assets/js/product-filter.js
+grep -q 'allowedFamilies.has' themes/kerex-ecotec/assets/js/product-filter.js
+grep -q 'add_query_arg' themes/kerex-ecotec/front-page.php
+grep -q 'cleanup_conditional_product' tests/smoke.sh
+grep -q 'filemtime( \$asset )' themes/kerex-ecotec/inc/setup.php
+
+empty_product_id=''
+cleanup_conditional_product() {
+	if [[ "${empty_product_id:-}" =~ ^[1-9][0-9]*$ ]]; then
+		docker compose run --rm wpcli post delete "$empty_product_id" --force >/dev/null 2>&1 || true
+	fi
+}
+trap cleanup_conditional_product EXIT
 
 empty_product_id="$(docker compose run --rm wpcli post create --post_type=ke_product --post_status=publish --post_title='Conditional product' --post_name='conditional-product' --porcelain | tr -d '\r')"
 docker compose run --rm wpcli post meta update "$empty_product_id" _ke_specs 'not-an-array'
@@ -150,9 +169,13 @@ grep -Eq '<h1[^>]*>Conditional product</h1>' <<<"$empty_detail_html"
 ! grep -q '브로셔 보기' <<<"$empty_detail_html"
 ! grep -q 'javascript:alert' <<<"$empty_detail_html"
 docker compose run --rm wpcli post delete "$empty_product_id" --force >/dev/null
+empty_product_id=''
 bash bin/package-theme.sh
 test -f dist/kerex-ecotec.zip
 unzip -Z1 dist/kerex-ecotec.zip | grep -Fx 'kerex-ecotec/style.css'
 unzip -Z1 dist/kerex-ecotec.zip | grep -Fx 'kerex-ecotec/functions.php'
 grep -Fq '**장비**' README.md
 grep -Fq '**장비 분류**' README.md
+grep -Fq 'docker network create traefik_default' README.md
+grep -Fq 'hosts entry alone is insufficient' README.md
+grep -Fq 'WebP and PNG' README.md

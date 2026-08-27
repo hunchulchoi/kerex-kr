@@ -103,8 +103,7 @@ foreach ( $products_query->posts as $product ) {
 						continue;
 					}
 
-					$term_url = get_term_link( $term );
-					$card_url = is_wp_error( $term_url ) ? $products_url : $term_url;
+					$card_url = add_query_arg( 'family', sanitize_key( $family_slug ), $products_url );
 					$product  = $family_products[ $family_slug ] ?? null;
 					?>
 					<a class="product-family-card" href="<?php echo esc_url( $card_url ); ?>">

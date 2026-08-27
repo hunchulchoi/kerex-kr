@@ -6,7 +6,19 @@ Korean-language WordPress proposal MVP for Terex Ecotec equipment. It provides a
 
 - Docker Engine with the Docker Compose plugin
 - Bash, `curl`, `zip`, and `unzip`
-- A local host entry or reverse proxy that routes `terex.devfor.link` to this project; the Compose backend is available on port `8081`
+- Traefik configured for the external `traefik_default` Docker network, plus DNS and TLS for `terex.devfor.link`
+
+### Fresh-host Traefik setup
+
+The Compose labels discover the WordPress route only when Traefik and this project share the external network. On a new host, create it before bootstrapping:
+
+```bash
+docker network create traefik_default
+```
+
+Attach the Traefik container to `traefik_default`. The labels in `compose.yaml` then let Traefik discover the `terex.devfor.link` route and forward it to WordPress. Configure public DNS for `terex.devfor.link` to reach that Traefik host and configure TLS in Traefik. A hosts entry alone is insufficient: it changes name resolution but does not create the Docker network, attach Traefik, or configure a TLS route.
+
+For direct backend verification without Traefik, use port `8081` with the canonical Host header, for example `curl -H 'Host: terex.devfor.link' http://localhost:8081/`.
 
 ## Start the MVP
 
@@ -76,7 +88,7 @@ This is a proposal demonstration, not a production deployment. It includes a Kor
 
 ## Proposal imagery and rights
 
-The theme serves optimized local WebP copies of publicly available imagery from the official Ecotec website. It does not hotlink these source assets.
+The theme serves optimized local WebP and PNG copies of publicly available imagery from the official Ecotec website. It does not hotlink these source assets.
 
 - `hero-ecotec.webp`: `https://www.terex.com/images/librariesprovider6/default-album/txs-350_hero-image.tmb-1920x.jpg?sfvrsn=7361eecf_6`
 - `product-shredding.webp`: `https://www.terex.com/images/librariesprovider6/default-album/tds-v20-card-image.png?sfvrsn=115d9686_2`
