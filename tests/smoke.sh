@@ -33,3 +33,15 @@ if docker compose run --rm wpcli --user=seed-viewer kerex seed; then
 	exit 1
 fi
 docker compose run --rm wpcli user delete seed-viewer --yes >/dev/null
+home_html="$(curl --fail --silent -H 'Host: kerex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/)"
+grep -q 'class="skip-link' <<<"$home_html"
+grep -q 'id="site-navigation"' <<<"$home_html"
+grep -q 'aria-expanded="false"' <<<"$home_html"
+grep -q 'aria-controls="primary-menu"' <<<"$home_html"
+grep -q 'class="site-footer"' <<<"$home_html"
+grep -q '딜러 찾기' <<<"$home_html"
+grep -q 'Products' <<<"$home_html"
+grep -q 'Applications' <<<"$home_html"
+grep -q 'Support' <<<"$home_html"
+grep -q 'About' <<<"$home_html"
+grep -q "$(date +%Y) TEREX ECOTEC KOREA" <<<"$home_html"
