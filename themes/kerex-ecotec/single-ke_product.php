@@ -97,7 +97,7 @@ while ( have_posts() ) :
 
 		<section class="container product-presentation" aria-labelledby="product-title"><div class="product-presentation__grid">
 			<div class="product-gallery" role="group" aria-label="<?php esc_attr_e( '제품 미디어', 'kerex-ecotec' ); ?>">
-				<div class="product-gallery__stage" data-gallery-stage><?php echo wp_kses_post( kerex_equipment_image( $product_id, 'ke-hero' ) ); ?></div>
+				<div class="product-gallery__stage" data-gallery-stage><?php echo wp_kses_post( kerex_equipment_image( $product_id, 'ke-hero' ) ); ?><button class="product-gallery__expand" type="button" data-gallery-expand aria-label="<?php esc_attr_e( '전체 화면으로 보기', 'kerex-ecotec' ); ?>">⤢</button></div>
 				<div class="product-gallery__thumbs"><button class="product-gallery__thumb is-active" type="button" data-gallery-select data-type="image" data-src="<?php echo esc_url( $primary_image_url ); ?>" aria-label="<?php esc_attr_e( '제품 이미지 보기', 'kerex-ecotec' ); ?>"><?php echo wp_kses_post( kerex_equipment_image( $product_id, 'thumbnail' ) ); ?></button>
 				<?php foreach ( $gallery_media as $media ) : ?>
 				<button class="product-gallery__thumb<?php echo 'video' === $media['type'] ? ' product-gallery__video' : ''; ?>" type="button" data-gallery-select data-type="<?php echo esc_attr( $media['type'] ); ?>" data-src="<?php echo esc_url( $media['src'] ); ?>" aria-label="<?php echo esc_attr( get_the_title() . ( 'video' === $media['type'] ? ' 영상 보기' : ' 이미지 보기' ) ); ?>"><img src="<?php echo esc_url( $media['thumb'] ?? $media['src'] ); ?>" alt="" loading="lazy"><?php if ( 'video' === $media['type'] ) : ?><span aria-hidden="true">▶</span><?php endif; ?></button>
@@ -115,15 +115,29 @@ while ( have_posts() ) :
 				<p>개방형 프런트 피더는 고강도 드래그 체인, 강력한 피드 휠과 막힘 없는 개방형 피더 구조를 통해 직경 1,100mm, 너비 1,750mm의 스윙형 해머 로터를 효과적으로 활용합니다. 다양한 해머 설계와 맞춤형 스크린을 선택할 수 있어 요구되는 최종 생산물 규격을 맞출 수 있습니다.</p>
 				<p>지능형 스크린 개방 시스템은 금속 이물질을 신속하게 배출해 예기치 않은 손상 위험을 낮추어 줍니다. 고유한 장비 배치와 정비용 점검 통로(워크웨이)를 통해 엔진 양쪽에 제한 없이 접근할 수 있어 정비가 간편합니다. 업계 선도적인 5.1m 컨베이어 배출 높이는 적치 용량을 극대화하고 로더 운전자가 처리된 자재를 손쉽게 반출할 수 있게 합니다.</p>
 			<?php else : echo wp_kses_post( apply_filters( 'the_content', get_the_content() ) ); endif; ?>
-			</div><div class="product-presentation__actions"><a class="button button--outline" href="#support"><?php esc_html_e( '문의하기', 'kerex-ecotec' ); ?></a></div></div>
+			</div><div class="product-presentation__actions"><a class="button button--outline" href="#support"><?php esc_html_e( '문의하기', 'kerex-ecotec' ); ?></a><a class="button button--outline" href="https://www.terex.com/ecotec/en/about/newsletter" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '등록', 'kerex-ecotec' ); ?></a></div></div>
 		</div></section>
+		<dialog class="product-gallery-dialog" data-gallery-dialog><button type="button" data-gallery-close aria-label="<?php esc_attr_e( '닫기', 'kerex-ecotec' ); ?>">×</button><div data-gallery-dialog-content></div></dialog>
+
+		<?php if ( $is_tbg ) : $hotspots = array(
+			'컨베이어' => '제품 컨베이어 배출 높이 5.06m, 최대 벨트 속도 220m/min으로 제어판에서 속도를 조정할 수 있습니다.',
+			'오버밴드 마그넷' => '높이 조정이 가능한 고강도 오버밴드 마그넷을 선택할 수 있으며 장비 양쪽으로 배출할 수 있습니다.',
+			'정비 접근성' => '엔진 양쪽에 제한 없이 접근하고 한쪽에서 일상 점검을 수행할 수 있습니다.',
+			'피드 휠' => '엔진 부하와 RPM에 연동된 가변속 지능형 피드 휠을 원격으로 상하 조정할 수 있습니다.',
+			'로터·챔버 접근' => '1,000RPM 업턴 로터와 36개의 스윙 해머, 안전 인터록 도어를 제공합니다.',
+			'피더·호퍼' => '6열 체인을 갖춘 개방형 드래그 체인 피더가 엔진 부하에 따라 투입 속도를 조절합니다.',
+			'디스플레이' => '사용자 친화적인 컬러 디스플레이가 운전과 진단, 작업별 파쇄 프로그램을 지원합니다.',
+			'파워 유닛' => '500kW(670HP) Scania V8 DC16 Stage V 엔진과 클러치 제어 직결식 로터를 탑재합니다.',
+		); ?>
+		<section class="container product-hotspots" aria-labelledby="hotspots-title"><h2 id="hotspots-title" class="screen-reader-text"><?php esc_html_e( '주요 기능', 'kerex-ecotec' ); ?></h2><div class="product-hotspots__visual"><img src="https://www.terex.com/images/librariesprovider6/default-album/ecotec-tbg-630-high-speed-shredder-main.png?sfvrsn=1806f3fe_5" alt="TBG 630"><?php foreach ( $hotspots as $label => $description ) : ?><button type="button" data-hotspot aria-expanded="false"><span>+</span><strong><?php echo esc_html( $label ); ?></strong><small><?php echo esc_html( $description ); ?></small></button><?php endforeach; ?></div></section>
+		<?php endif; ?>
 
 		<?php if ( ! empty( $specifications ) || '' !== $brochure_url ) : ?>
 		<section class="container product-documentation" aria-labelledby="documentation-title">
 			<h2 id="documentation-title"><?php esc_html_e( '기술 문서', 'kerex-ecotec' ); ?></h2>
 			<?php if ( $has_official_units ) : ?><div class="unit-toggle" role="group" aria-label="<?php esc_attr_e( '단위', 'kerex-ecotec' ); ?>"><button type="button" data-unit="imperial" aria-pressed="false"><?php esc_html_e( '야드파운드법', 'kerex-ecotec' ); ?></button><button class="is-active" type="button" data-unit="metric" aria-pressed="true"><?php esc_html_e( '미터법', 'kerex-ecotec' ); ?></button></div><?php endif; ?>
-			<div class="product-documentation__grid">
-			<?php if ( ! empty( $specifications ) ) : ?><div class="product-spec-accordion"><details open><summary><?php esc_html_e( '사양', 'kerex-ecotec' ); ?></summary><dl><?php foreach ( $specifications as $spec ) : ?><div><dt><?php echo esc_html( $spec['label'] ); ?></dt><dd><?php if ( isset( $spec['imperial'] ) ) : ?><span data-spec-unit="metric"><?php echo esc_html( $spec['value'] ); ?></span><span data-spec-unit="imperial" hidden><?php echo esc_html( $spec['imperial'] ); ?></span><?php else : echo esc_html( $spec['value'] ); endif; ?></dd></div><?php endforeach; ?></dl></details></div><?php endif; ?>
+			<div class="product-documentation__toolbar"><span><?php esc_html_e( '사양', 'kerex-ecotec' ); ?></span><button type="button" data-expand-specs aria-expanded="false"><?php esc_html_e( '모두 펼치기', 'kerex-ecotec' ); ?> ⌄</button></div><div class="product-documentation__grid">
+			<?php if ( ! empty( $specifications ) ) : ?><div class="product-spec-accordion"><?php foreach ( array( '동력' => true, '치수' => false ) as $group_label => $power_group ) : ?><details<?php echo $power_group ? ' open' : ''; ?>><summary><?php echo esc_html( $group_label ); ?></summary><dl><?php foreach ( $specifications as $spec ) : $is_power = str_contains( $spec['label'], 'Engine' ) || str_contains( $spec['label'], '엔진' ); if ( $is_power !== $power_group ) continue; ?><div><dt><?php echo esc_html( $spec['label'] ); ?></dt><dd><?php if ( isset( $spec['imperial'] ) ) : ?><span data-spec-unit="metric"><?php echo esc_html( $spec['value'] ); ?></span><span data-spec-unit="imperial" hidden><?php echo esc_html( $spec['imperial'] ); ?></span><?php else : echo esc_html( $spec['value'] ); endif; ?></dd></div><?php endforeach; ?></dl></details><?php endforeach; ?></div><?php endif; ?>
 			<?php if ( '' !== $brochure_url ) : ?><div class="product-downloads"><details open><summary><?php esc_html_e( '다운로드', 'kerex-ecotec' ); ?></summary><a href="<?php echo esc_url( $brochure_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( get_the_title() ); ?> <?php esc_html_e( '브로셔', 'kerex-ecotec' ); ?> ↓</a></details></div><?php endif; ?>
 			</div>
 		</section><?php endif; ?>

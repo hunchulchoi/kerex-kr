@@ -34,18 +34,7 @@ $cookie_url     = 'https://www.terex.com/ecotec/en/terms-privacy/cookie-notice';
 
 		<nav class="footer-navigation" aria-label="<?php esc_attr_e( '푸터 메뉴', 'kerex-ecotec' ); ?>">
 			<h2><?php esc_html_e( '제품', 'kerex-ecotec' ); ?></h2>
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'footer',
-					'menu_id'        => 'footer-menu',
-					'menu_class'     => 'footer-menu',
-					'container'      => false,
-					'depth'          => 1,
-					'fallback_cb'    => false,
-				)
-			);
-			?>
+			<ul id="footer-menu" class="footer-menu"><li><a href="<?php echo esc_url( $products_url ); ?>"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-머티리얼-핸들러"><?php esc_html_e( '머티리얼 핸들러', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-컨베이어"><?php esc_html_e( '컨베이어', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-금속-선별"><?php esc_html_e( '금속 선별', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-퇴비-교반기"><?php esc_html_e( '퇴비 교반기', 'kerex-ecotec' ); ?></a></li></ul>
 		</nav>
 
 		<div class="footer-links">
@@ -62,6 +51,8 @@ $cookie_url     = 'https://www.terex.com/ecotec/en/terms-privacy/cookie-notice';
 			<ul>
 				<li><a href="<?php echo esc_url( $parts_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '부품', 'kerex-ecotec' ); ?></a></li>
 				<li><a href="<?php echo esc_url( $warranty_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '보증', 'kerex-ecotec' ); ?></a></li>
+				<li><a href="https://www.terex.com/ecotec/en/support/service" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '서비스', 'kerex-ecotec' ); ?></a></li>
+				<li><a href="https://www.terex.com/ecotec/en/support/training" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '교육', 'kerex-ecotec' ); ?></a></li>
 				<li><a href="<?php echo esc_url( $tlink_url ); ?>" target="_blank" rel="noopener noreferrer">T-Link Telematics</a></li>
 			</ul>
 		</div>
@@ -71,6 +62,9 @@ $cookie_url     = 'https://www.terex.com/ecotec/en/terms-privacy/cookie-notice';
 			<ul>
 				<li><a href="<?php echo esc_url( $front_page_url . '#about' ); ?>"><?php esc_html_e( '회사 소개', 'kerex-ecotec' ); ?></a></li>
 				<li><a href="https://www.terex.com/ecotec/en/about" target="_blank" rel="noopener noreferrer">Terex Ecotec</a></li>
+				<li><a href="https://www.terex.com/ecotec/en/about/news" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '뉴스', 'kerex-ecotec' ); ?></a></li>
+				<li><a href="https://www.terex.com/ecotec/en/about/newsletter" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '뉴스레터', 'kerex-ecotec' ); ?></a></li>
+				<li><a href="https://www.terex.com/ecotec/en/about/careers" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '채용', 'kerex-ecotec' ); ?></a></li>
 			</ul>
 		</div>
 

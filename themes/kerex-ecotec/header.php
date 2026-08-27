@@ -37,22 +37,14 @@ $front_page_url = $front_page_id ? get_permalink( $front_page_id ) : home_url( '
 					<span class="menu-toggle__label"><?php esc_html_e( '메뉴', 'kerex-ecotec' ); ?></span>
 				</button>
 			</div>
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'primary',
-					'menu_id'        => 'primary-menu',
-					'menu_class'     => 'primary-menu',
-					'container'      => false,
-					'depth'          => 1,
-					'fallback_cb'    => false,
-				)
-			);
-			?>
+			<ul id="primary-menu" class="primary-menu official-primary-menu">
+				<li><details><summary><?php esc_html_e( '제품', 'kerex-ecotec' ); ?></summary><div class="mega-panel"><a href="<?php echo esc_url( get_post_type_archive_link( 'ke_product' ) ); ?>"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></a><a href="<?php echo esc_url( get_post_type_archive_link( 'ke_product' ) ); ?>#family-스크리닝"><?php esc_html_e( '스크리닝', 'kerex-ecotec' ); ?></a><a href="<?php echo esc_url( get_post_type_archive_link( 'ke_product' ) ); ?>#family-파쇄기"><?php esc_html_e( '파쇄기', 'kerex-ecotec' ); ?></a></div></details></li>
+				<li><details><summary><?php esc_html_e( '적용 분야', 'kerex-ecotec' ); ?></summary><div class="mega-panel"><a href="<?php echo esc_url( $front_page_url . '#applications' ); ?>"><?php esc_html_e( '퇴비·유기물', 'kerex-ecotec' ); ?></a><a href="<?php echo esc_url( $front_page_url . '#applications' ); ?>"><?php esc_html_e( '폐목재', 'kerex-ecotec' ); ?></a><a href="<?php echo esc_url( $front_page_url . '#applications' ); ?>"><?php esc_html_e( '혼합 폐기물', 'kerex-ecotec' ); ?></a></div></details></li>
+				<li><details><summary><?php esc_html_e( '고객 지원', 'kerex-ecotec' ); ?></summary><div class="mega-panel"><a href="https://www.terex.com/ecotec/en/support/parts"><?php esc_html_e( '부품', 'kerex-ecotec' ); ?></a><a href="https://www.terex.com/ecotec/en/support/warranty"><?php esc_html_e( '보증', 'kerex-ecotec' ); ?></a><a href="https://www.terex.com/ecotec/en/sitemap-links/support/t-link-telematics">T-Link Telematics</a></div></details></li>
+				<li><details><summary><?php esc_html_e( '회사 소개', 'kerex-ecotec' ); ?></summary><div class="mega-panel"><a href="<?php echo esc_url( $front_page_url . '#about' ); ?>"><?php esc_html_e( '개요', 'kerex-ecotec' ); ?></a><a href="https://www.terex.com/ecotec/en/about/newsletter"><?php esc_html_e( '뉴스레터', 'kerex-ecotec' ); ?></a></div></details></li>
+				<li><a href="<?php echo esc_url( $front_page_url . '#support' ); ?>"><?php esc_html_e( '문의', 'kerex-ecotec' ); ?></a></li>
+			</ul>
 		</nav>
-
-		<a class="button button--compact header-cta" href="<?php echo esc_url( $front_page_url . '#support' ); ?>">
-			<?php esc_html_e( '문의하기', 'kerex-ecotec' ); ?>
-		</a>
+		<div class="header-utilities"><a href="<?php echo esc_url( get_post_type_archive_link( 'ke_product' ) ); ?>" aria-label="<?php esc_attr_e( '검색', 'kerex-ecotec' ); ?>">⌕</a><a href="https://www.terex.com/ecotec/en/find-a-dealer" aria-label="<?php esc_attr_e( '딜러 위치', 'kerex-ecotec' ); ?>">⌖</a><a href="https://www.terex.com/ecotec/en" aria-label="<?php esc_attr_e( '언어 선택', 'kerex-ecotec' ); ?>">🇰🇷</a><a href="https://www.terex.com/ecotec/en" aria-label="<?php esc_attr_e( '계정', 'kerex-ecotec' ); ?>">○</a></div>
 	</div>
 </header>

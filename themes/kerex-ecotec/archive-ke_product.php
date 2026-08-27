@@ -1,77 +1,48 @@
 <?php
-/**
- * Equipment archive with an optional client-side family filter.
- *
- * @package Kerex_Ecotec
- */
-
+/** Official-style Ecotec product range. @package Kerex_Ecotec */
 get_header();
-
-$filters = array(
-	'all'        => __( '전체', 'kerex-ecotec' ),
-	'shredding'  => __( '파쇄', 'kerex-ecotec' ),
-	'screening'  => __( '선별', 'kerex-ecotec' ),
-	'handling'   => __( '폐기물 핸들링', 'kerex-ecotec' ),
-	'conveying'  => __( '이송', 'kerex-ecotec' ),
-	'separating' => __( '분리', 'kerex-ecotec' ),
+$official = 'https://www.terex.com';
+$families = array(
+	array( 'kicker' => 'TROMMEL, RECYCLING AND STARSCREEN', 'title' => '스크리닝', 'items' => array(
+		array( 'TXS 350', '스타 스크린', '/ecotec/products/screening/starscreen/starscreen/txs-350-starscreen', '/images/librariesprovider6/default-album/txs-350-listing-image.png?sfvrsn=95d27048_4' ),
+		array( 'TRS 550', '리사이클링 스크린', '/ecotec/products/screening/recycling-screen/recycling-screen/trs-550', '/images/librariesprovider6/default-album/ecotec-trs-550-recycling-screen-main.png?sfvrsn=5cabaeec_4' ),
+		array( 'TTS 620T', '트롬멜 스크린', '/ecotec/products/screening/trommel-screens/trommel-screens/tts-620t-tracked-trommel-screen', '/images/librariesprovider6/default-album/tts-620t-listing-image.png?sfvrsn=90987564_4' ),
+	) ),
+	array( 'kicker' => 'LOW, MEDIUM AND HIGH SPEED', 'title' => '파쇄기', 'items' => array(
+		array( 'TBG 530T', '고속 파쇄기', '/ecotec/products/shredding/high-speed-shredders/high-speed-shredders/tbg-530t', '/images/librariesprovider6/default-album/tbg-530t-listing-image.png?sfvrsn=b6e1ea19_3' ),
+		array( 'TBG 630', '고속 파쇄기', get_permalink( get_page_by_path( 'tbg-630', OBJECT, 'ke_product' ) ), '/images/librariesprovider6/default-album/tbg-630-listing-image.png?sfvrsn=f43438b9_3', true ),
+		array( 'TDS V20', '중속 파쇄기', '/ecotec/products/shredding/medium-speed-shredder/medium-speed-shredder/tds-v20-twin-shaft-shredder', '/images/librariesprovider6/default-album/tds-v20-listing-image.png?sfvrsn=460a2354_5' ),
+	) ),
+	array( 'kicker' => 'METAL SEPARATOR', 'title' => '금속 선별', 'items' => array(
+		array( 'TMS 320', '금속 선별기', get_permalink( get_page_by_path( 'tms-320', OBJECT, 'ke_product' ) ), '/images/librariesprovider6/default-album/ecotec-tms-320-metal-separatorf10f3c12-db92-4966-b52b-aca8e5a69260.png?sfvrsn=c88c4aa4_2', true ),
+	) ),
+	array( 'kicker' => 'WINDROW TURNERS', 'title' => '퇴비 교반기', 'items' => array(
+		array( 'TCT 630', '퇴비 교반기', '/ecotec/products/composting/windrow-turner/tct-630', '/images/librariesprovider6/product-images/tct630_01-(1).png?sfvrsn=3b960ce8_4' ),
+		array( 'TCT 580', '퇴비 교반기', '/ecotec/products/composting/windrow-turner/tct-580', '/images/librariesprovider6/product-images/tct-630/terex-ecotec-tct-580-windrow-turner-thumbail.png?sfvrsn=e97da482_4' ),
+	) ),
+	array( 'kicker' => 'WASTE HANDLERS', 'title' => '머티리얼 핸들러', 'items' => array(
+		array( 'TWH 251', '머티리얼 핸들러', '/ecotec/products/handling/waste-handlers/twh-251', '/images/librariesprovider6/default-album/ecotec-twh-251-waste-handler.jpg?sfvrsn=633b3e00_9' ),
+		array( 'TWH 236', '머티리얼 핸들러', '/ecotec/products/handling/waste-handlers/twh-236', '/images/librariesprovider6/placeholder-images/twh-236171e6421ceee4a089b9ac274d1392ffa.jpg?sfvrsn=c10c1058_2' ),
+		array( 'TWH 228', '머티리얼 핸들러', '/ecotec/products/handling/waste-handlers/twh-228', '/images/librariesprovider6/product-images/ecotec-twh-228-waste-handler.jpg?sfvrsn=e2384156_22' ),
+	) ),
+	array( 'kicker' => 'HIGH LEVEL AND LOW LEVEL', 'title' => '컨베이어', 'items' => array(
+		array( 'TFC 75 Organics Orbital', '컨베이어', '/ecotec/products/conveying/tracked-conveyors/tfc-75-organics-orbital-high-level-feeder', '/images/librariesprovider6/product-images/ecotec-tfc-75-organics-orbital-high-level-feeder.jpg?sfvrsn=d9ec9fb8_16' ),
+		array( 'TFC 75 Organics', '컨베이어', '/ecotec/products/conveying/tracked-conveyors/tfc-75-organics-high-level-feeder', '/images/librariesprovider6/product-images/ecotec-tfc-75-organics-high-level-feeder.jpg?sfvrsn=f03b427b_10' ),
+		array( 'TSC 80T', '트랙 장착형 컨베이어', get_permalink( get_page_by_path( 'tsc-80t', OBJECT, 'ke_product' ) ), get_template_directory_uri() . '/assets/images/product-conveying.webp', true, true ),
+	) ),
 );
-$products = kerex_product_list();
 ?>
 <main id="main-content" class="site-main product-archive">
-	<header class="product-archive__header">
-		<div class="container stack">
-			<p class="eyebrow"><?php esc_html_e( 'EQUIPMENT RANGE', 'kerex-ecotec' ); ?></p>
-			<h1 class="section-heading"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></h1>
-			<p><?php esc_html_e( '재활용 현장의 공정과 처리량에 맞는 Ecotec 장비를 살펴보세요.', 'kerex-ecotec' ); ?></p>
-		</div>
-	</header>
-
-	<section class="product-archive__content section" aria-labelledby="product-filter-title">
-		<div class="container">
-			<h2 id="product-filter-title" class="screen-reader-text"><?php esc_html_e( '장비 분류 필터', 'kerex-ecotec' ); ?></h2>
-			<div class="product-filter-list" role="group" aria-labelledby="product-filter-title">
-				<?php foreach ( $filters as $slug => $label ) : ?>
-					<button class="product-filter" type="button" data-filter="<?php echo esc_attr( $slug ); ?>" aria-pressed="<?php echo esc_attr( 'all' === $slug ? 'true' : 'false' ); ?>"><?php echo esc_html( $label ); ?></button>
-				<?php endforeach; ?>
-			</div>
-			<p id="filter-status" class="filter-status" aria-live="polite"><?php echo esc_html( sprintf( _n( '장비 %d대가 표시되었습니다.', '장비 %d대가 표시되었습니다.', $products->post_count, 'kerex-ecotec' ), $products->post_count ) ); ?></p>
-
-			<?php if ( $products->have_posts() ) : ?>
-				<div class="equipment-grid">
-					<?php while ( $products->have_posts() ) : ?>
-						<?php
-						$products->the_post();
-						$product_terms = get_the_terms( get_the_ID(), 'ke_product_family' );
-						$family_slug   = '';
-
-						if ( is_array( $product_terms ) && ! empty( $product_terms ) ) {
-							$family_slug = sanitize_html_class( $product_terms[0]->slug );
-						}
-						?>
-						<article <?php post_class( 'equipment-card' ); ?> data-family="<?php echo esc_attr( $family_slug ); ?>">
-							<a class="equipment-card__image" href="<?php echo esc_url( get_permalink() ); ?>">
-								<?php echo kerex_equipment_image( get_the_ID(), 'medium_large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Helper returns safe image markup. ?>
-							</a>
-							<div class="equipment-card__body stack">
-								<?php if ( is_array( $product_terms ) && ! empty( $product_terms ) ) : ?>
-									<p class="equipment-card__family"><?php echo esc_html( $product_terms[0]->name ); ?></p>
-								<?php endif; ?>
-								<h2><a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></h2>
-								<?php the_excerpt(); ?>
-								<a class="text-link" href="<?php echo esc_url( get_permalink() ); ?>"><?php esc_html_e( '장비 상세 보기', 'kerex-ecotec' ); ?> <span aria-hidden="true">→</span></a>
-							</div>
-						</article>
-					<?php endwhile; ?>
-				</div>
-				<?php wp_reset_postdata(); ?>
-			<?php else : ?>
-				<section class="empty-state">
-					<h2><?php esc_html_e( '표시할 장비가 없습니다.', 'kerex-ecotec' ); ?></h2>
-					<p><?php esc_html_e( '새 장비 정보가 곧 업데이트됩니다.', 'kerex-ecotec' ); ?></p>
-				</section>
-			<?php endif; ?>
-		</div>
-	</section>
+	<nav class="container product-breadcrumbs" aria-label="<?php esc_attr_e( '현재 페이지 경로', 'kerex-ecotec' ); ?>"><ol><li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( '홈', 'kerex-ecotec' ); ?></a></li><li><?php esc_html_e( '제품', 'kerex-ecotec' ); ?></li><li aria-current="page"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></li></ol></nav>
+	<section class="container product-overview-banner" aria-labelledby="product-overview-title"><img src="<?php echo esc_url( $official . '/images/librariesprovider6/default-album/banners/ecotec_website-heros-2026_overview.tmb-1920x.jpg?sfvrsn=6b334189_7' ); ?>" alt=""><div><h1 id="product-overview-title"><?php esc_html_e( '제품 개요', 'kerex-ecotec' ); ?></h1></div></section>
+	<div class="container official-product-families">
+	<?php foreach ( $families as $family ) : ?>
+		<section class="product-family-section" aria-labelledby="family-<?php echo esc_attr( sanitize_title( $family['title'] ) ); ?>"><header><p><?php echo esc_html( $family['kicker'] ); ?></p><h2 id="family-<?php echo esc_attr( sanitize_title( $family['title'] ) ); ?>"><?php echo esc_html( $family['title'] ); ?></h2><span aria-hidden="true">← &nbsp; →</span></header><div class="product-family-rail">
+		<?php foreach ( $family['items'] as $item ) : $local_link = ! empty( $item[4] ); $local_image = ! empty( $item[5] ); $href = $local_link ? $item[2] : $official . $item[2]; $image = $local_image ? $item[3] : $official . $item[3]; ?>
+			<article class="official-product-card"><a href="<?php echo esc_url( $href ); ?>"<?php echo $local_link ? '' : ' target="_blank" rel="noopener noreferrer"'; ?>><img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $item[0] ); ?>" loading="eager"><strong><?php echo esc_html( $item[0] ); ?></strong><span><?php echo esc_html( $item[1] ); ?></span><small><?php esc_html_e( '자세히 보기', 'kerex-ecotec' ); ?> <b aria-hidden="true">→</b></small></a></article>
+		<?php endforeach; ?>
+		</div></section>
+	<?php endforeach; ?>
+	</div>
 </main>
-<?php
-get_footer();
+<?php get_footer();
