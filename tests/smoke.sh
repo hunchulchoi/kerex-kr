@@ -1,0 +1,181 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+compose_config="$(docker compose config)"
+grep -q 'traefik.enable: "true"' <<<"$compose_config"
+grep -q 'traefik.http.routers.terex.rule: Host(`terex.devfor.link`)' <<<"$compose_config"
+grep -q 'traefik.http.routers.terex.entrypoints: web,websecure' <<<"$compose_config"
+grep -q 'traefik.http.services.terex.loadbalancer.server.port: "80"' <<<"$compose_config"
+grep -q 'traefik.docker.network: traefik_default' <<<"$compose_config"
+grep -q 'name: traefik_default' <<<"$compose_config"
+docker compose run --rm wpcli core is-installed
+docker compose run --rm wpcli theme is-active kerex-ecotec
+docker compose run --rm wpcli eval 'exit(function_exists("kerex_equipment_image") ? 0 : 1);'
+docker compose run --rm wpcli eval 'exit(post_type_exists("ke_product") ? 0 : 1);'
+docker compose run --rm wpcli eval 'exit(taxonomy_exists("ke_product_family") ? 0 : 1);'
+docker compose run --rm wpcli eval '$q=kerex_product_list(); exit($q instanceof WP_Query ? 0 : 1);'
+docker compose run --rm wpcli eval '$id=wp_insert_post(array("post_type"=>"ke_product","post_status"=>"draft","post_title"=>"Test product")); wp_set_current_user(1); $_POST=array("kerex_product_meta_nonce"=>wp_create_nonce("kerex_save_product_meta"),"ke_specs"=>"드럼 직경|<b>1.94 m</b>\n드럼 길이|6.45 m","ke_features"=>"<strong>견고한 구조</strong>\n쉬운 유지보수","ke_applications"=>"퇴비 선별\n골재 선별","ke_brochure_url"=>"https://example.test/brochure.pdf"); do_action("save_post_ke_product",$id,get_post($id),true); $specs=get_post_meta($id,"_ke_specs",true); $valid=is_array($specs) && array(array("label"=>"드럼 직경","value"=>"1.94 m"),array("label"=>"드럼 길이","value"=>"6.45 m")) === $specs && array("견고한 구조","쉬운 유지보수") === get_post_meta($id,"_ke_features",true) && array("퇴비 선별","골재 선별") === get_post_meta($id,"_ke_applications",true) && "https://example.test/brochure.pdf" === get_post_meta($id,"_ke_brochure_url",true); wp_delete_post($id,true); exit($valid ? 0 : 1);'
+docker compose run --rm wpcli eval '$legacy=get_page_by_path("tc-424x",OBJECT,"ke_product"); if (!$legacy) { $result=wp_insert_post(array("post_type"=>"ke_product","post_status"=>"publish","post_title"=>"TC 424X","post_name"=>"tc-424x"),true); exit(is_wp_error($result) ? 1 : 0); }'
+docker compose run --rm wpcli kerex seed
+docker compose run --rm wpcli kerex seed
+docker compose run --rm wpcli eval '$product_images=array("tbg-630"=>"product-tbg-630.png","phoenix-2100t"=>"product-phoenix-2100t.png","twh-220"=>"product-handling.webp","tsc-80t"=>"product-conveying.webp","tms-320"=>"product-separating.webp"); foreach ($product_images as $slug=>$image) { $product=get_page_by_path($slug,OBJECT,"ke_product"); if (!$product || has_post_thumbnail($product->ID)) { exit(1); } $markup=kerex_equipment_image($product->ID); if (!str_contains($markup,$image) || str_contains($markup,"equipment-placeholder.svg")) { exit(1); } } exit(0);'
+test "$(docker compose run --rm wpcli option get home | tr -d '\r')" = 'https://terex.devfor.link'
+test "$(docker compose run --rm wpcli option get siteurl | tr -d '\r')" = 'https://terex.devfor.link'
+site_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/)"
+grep -q 'TEREX ECOTEC KOREA' <<<"$site_html"
+test "$(docker compose run --rm wpcli post list --post_type=ke_product --format=count | tr -d '\r')" = '5'
+test "$(docker compose run --rm wpcli term list ke_product_family --format=count | tr -d '\r')" = '5'
+docker compose run --rm wpcli option get page_on_front | grep -Eq '^[1-9][0-9]*$'
+docker compose run --rm wpcli eval '$front=(int)get_option("page_on_front"); $phoenix=get_page_by_path("phoenix-2100t",OBJECT,"ke_product"); $specs=get_post_meta((int)$phoenix->ID,"_ke_specs",true); $features=get_post_meta((int)$phoenix->ID,"_ke_features",true); $applications=get_post_meta((int)$phoenix->ID,"_ke_applications",true); $expected_specs=array(array("label"=>"드럼 직경","value"=>"1.94 m"),array("label"=>"드럼 길이","value"=>"6.45 m"),array("label"=>"장비 중량","value"=>"31,000 kg (옵션에 따라 상이)")); $expected_features=array("대형 투입 호퍼와 고성능 트롬멜이 연속 작업에서 안정적인 처리량을 제공합니다.","독립형 트랙 서브프레임으로 현장 기동성이 뛰어나며, 180° 방사형 미세물 컨베이어를 운전 중 원격 제어할 수 있습니다.","측면 드럼 접근 구조와 스윙아웃 엔진 크래들로 지상에서 일상 점검과 정비를 편리하게 수행할 수 있습니다."); $expected_applications=array("퇴비·바이오매스·토양 선별","임목·조경 폐기물 및 건설·철거(C&D) 폐기물 선별","골재 선별"); $tbg=get_page_by_path("tbg-630",OBJECT,"ke_product"); $tsc=get_page_by_path("tsc-80t",OBJECT,"ke_product"); $tms=get_page_by_path("tms-320",OBJECT,"ke_product"); $valid="page"===get_option("show_on_front") && "home"===get_post_field("post_name",$front) && "1"===get_option("kerex_demo_seed_version") && $expected_specs===$specs && $expected_features===$features && $expected_applications===$applications && $tbg && "중대형 바이오매스 및 임목·조경 폐기물 처리 현장을 위한 고성능 고속 파쇄기로, 높은 생산성과 편리한 정비성을 제공합니다."===get_the_excerpt($tbg) && $tsc && "TSC 80T"===$tsc->post_title && "현장 내 휠로더 사용과 자재 재취급을 줄이면서 대용량 스톡파일을 형성하는 Ecotec 트랙 장착형 컨베이어입니다."===get_the_excerpt($tsc) && !get_page_by_path("tc-424x",OBJECT,"ke_product") && $tms && "희토류 드럼 자석과 와전류 선별기를 이용해 혼합 폐기물에서 철·비철 금속을 효율적으로 회수하는 이동식 금속 선별기입니다."===get_the_excerpt($tms) && has_nav_menu("primary") && has_nav_menu("footer"); exit($valid ? 0 : 1);'
+if ! docker compose run --rm wpcli user get seed-viewer >/dev/null 2>&1; then
+	docker compose run --rm wpcli user create seed-viewer seed-viewer@example.test --role=subscriber --porcelain >/dev/null
+fi
+if docker compose run --rm wpcli --user=seed-viewer kerex seed; then
+	echo 'Expected kerex seed to reject a non-administrator.' >&2
+	exit 1
+fi
+docker compose run --rm wpcli user delete seed-viewer --yes >/dev/null
+home_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/)"
+grep -q 'class="skip-link' <<<"$home_html"
+grep -q 'href="#main-content"' <<<"$home_html"
+grep -q '<main id="main-content"' <<<"$home_html"
+grep -q 'id="site-navigation"' <<<"$home_html"
+grep -q 'aria-expanded="false"' <<<"$home_html"
+grep -q 'aria-controls="primary-menu"' <<<"$home_html"
+grep -q 'class="site-footer"' <<<"$home_html"
+grep -q '딜러 찾기' <<<"$home_html"
+grep -q '<h2>제품</h2>' <<<"$home_html"
+grep -q '<h2>적용 분야</h2>' <<<"$home_html"
+grep -q '<h2>고객 지원</h2>' <<<"$home_html"
+grep -q '<h2>회사 소개</h2>' <<<"$home_html"
+grep -q "$(date +%Y) TEREX ECOTEC KOREA" <<<"$home_html"
+grep -q '모든 권리 보유.' <<<"$home_html"
+grep -q 'Ecotec 장비 한국어 안내' <<<"$home_html"
+grep -q '가까운 Ecotec 딜러와 상담하세요.' <<<"$home_html"
+grep -q '개인정보 처리방침' <<<"$home_html"
+grep -q '이용약관' <<<"$home_html"
+grep -q 'href="https://www.terex.com/ecotec/en/find-a-dealer" target="_blank" rel="noopener noreferrer"' <<<"$home_html"
+grep -q 'href="https://www.terex.com/en/terms-and-privacy/privacy-policy" target="_blank" rel="noopener noreferrer"' <<<"$home_html"
+grep -q 'href="https://www.terex.com/en/terms-and-privacy/terms-of-use" target="_blank" rel="noopener noreferrer"' <<<"$home_html"
+grep -q '폐기물을 가치 있는 자원으로' <<<"$home_html"
+grep -q 'Ecotec에 오신 것을 환영합니다' <<<"$home_html"
+grep -q '제품 라인업' <<<"$home_html"
+grep -q 'Phoenix 2100T의 현장 성능' <<<"$home_html"
+grep -q '목재 가공·바이오매스·재활용 장비의 설계 및 제조 분야를 선도합니다.' <<<"$home_html"
+grep -q '높은 처리량과 효율, 낮은 운영비, 우수한 정비성' <<<"$home_html"
+grep -q '퇴비, 바이오매스, 토양, 임목·조경 폐기물, 건설·철거 폐기물 및 골재를 정밀하게 선별' <<<"$home_html"
+test "$(grep -o 'class="product-family-card' <<<"$home_html" | wc -l)" -eq 5
+test "$(grep -o 'id="about"' <<<"$home_html" | wc -l)" -eq 1
+grep -q '<section id="home"' <<<"$home_html"
+grep -q '<section id="about"' <<<"$home_html"
+grep -q '<section id="products"' <<<"$home_html"
+grep -q '<section id="video"' <<<"$home_html"
+grep -q 'id="support"' <<<"$home_html"
+grep -q 'href="https://terex.devfor.link/#about"' <<<"$home_html"
+for family in shredding screening handling conveying separating; do
+	grep -q "href=\"https://terex.devfor.link/products/?family=${family}\"" <<<"$home_html"
+done
+
+image_source_urls=(
+	'https://www.terex.com/images/librariesprovider6/default-album/txs-350_hero-image.tmb-1920x.jpg?sfvrsn=7361eecf_6'
+	'https://www.terex.com/images/librariesprovider6/default-album/tds-v20-card-image.png?sfvrsn=115d9686_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/phoenix-3300-card-image.png?sfvrsn=2439e186_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/ecotec-tbg-630-high-speed-shredder-main.png?sfvrsn=1806f3fe_5'
+	'https://www.terex.com/images/librariesprovider6/default-album/ecotec-phoenix-2100t-trommel-screener-main.png?sfvrsn=f7099a03_3'
+	'https://www.terex.com/images/librariesprovider6/default-album/twh_220_01-(2).png?sfvrsn=d3955214_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/tsc-80t-card-image.png?sfvrsn=89fac527_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/tms-320-card-image.png?sfvrsn=6385bdb_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/phoenix-2100t-hero-image75f4e9a14ccc4100b757c62605fd4c56.tmb-1920x.png?sfvrsn=58edb8b4_9'
+)
+for image_source_url in "${image_source_urls[@]}"; do
+	test "$(grep -Fc "$image_source_url" README.md)" -eq 1
+done
+test "$(grep -Fc '본 데모의 Terex Ecotec 브랜드 및 제품 이미지는 제안 시연 목적으로만 사용되었습니다. 운영 배포 전 딜러 계약상 상표·콘텐츠·미디어 사용 권한을 반드시 확인해야 합니다.' README.md)" -eq 1
+
+products_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/products/)"
+grep -q '제품 라인업' <<<"$products_html"
+grep -q 'data-filter="all"' <<<"$products_html"
+grep -q 'id="filter-status"' <<<"$products_html"
+grep -q 'aria-live="polite"' <<<"$products_html"
+grep -q 'href="#main-content"' <<<"$products_html"
+grep -q '<main id="main-content"' <<<"$products_html"
+grep -q 'data-filter="shredding"' <<<"$products_html"
+grep -q 'data-filter="screening"' <<<"$products_html"
+grep -q 'data-filter="handling"' <<<"$products_html"
+grep -q 'data-filter="conveying"' <<<"$products_html"
+grep -q 'data-filter="separating"' <<<"$products_html"
+grep -q '>전체<' <<<"$products_html"
+grep -q '>파쇄<' <<<"$products_html"
+grep -q '>선별<' <<<"$products_html"
+grep -q '>폐기물 핸들링<' <<<"$products_html"
+grep -q '>이송<' <<<"$products_html"
+grep -q '>분리<' <<<"$products_html"
+test "$(grep -o '<article class="equipment-card' <<<"$products_html" | wc -l)" -eq 5
+test "$(grep -o 'data-family="[^"]*"' <<<"$products_html" | wc -l)" -eq 5
+test -z "$(grep -oE 'id="[^"]+"' <<<"$products_html" | sort | uniq -d)"
+grep -q '장비 5대가 표시되었습니다.' <<<"$products_html"
+grep -q 'TSC 80T' <<<"$products_html"
+! grep -q 'TC 424X' <<<"$products_html"
+
+detail_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/products/phoenix-2100t/)"
+grep -Eq '<h1[^>]*>Phoenix 2100T</h1>' <<<"$detail_html"
+grep -q 'class="product-hero' <<<"$detail_html"
+grep -q 'class="feature-list' <<<"$detail_html"
+grep -q '주요 특징' <<<"$detail_html"
+grep -q 'class="spec-table' <<<"$detail_html"
+grep -q '주요 사양' <<<"$detail_html"
+grep -q '<th scope="row">드럼 직경</th>' <<<"$detail_html"
+grep -q '<td>1.94 m</td>' <<<"$detail_html"
+grep -q '<th scope="row">드럼 길이</th>' <<<"$detail_html"
+grep -q '<td>6.45 m</td>' <<<"$detail_html"
+grep -q '<td>31,000 kg (옵션에 따라 상이)</td>' <<<"$detail_html"
+! grep -q '250 tph' <<<"$detail_html"
+grep -q 'class="application-list' <<<"$detail_html"
+grep -q '적용 분야' <<<"$detail_html"
+grep -q '관련 제품' <<<"$detail_html"
+grep -q 'href="#support"' <<<"$detail_html"
+grep -q 'href="https://www.terex.com/docs/librariesprovider6/default-document-library/phoenix-2100t_brochure_web_en_r0.pdf?sfvrsn=39528475_1" target="_blank" rel="noopener noreferrer"' <<<"$detail_html"
+grep -q 'href="#main-content"' <<<"$detail_html"
+grep -q '<main id="main-content"' <<<"$detail_html"
+grep -q 'overflow-wrap: anywhere;' themes/kerex-ecotec/assets/css/components.css
+grep -q 'min-width: 0;' themes/kerex-ecotec/assets/css/components.css
+grep -q -- '--color-green-accessible:' themes/kerex-ecotec/assets/css/components.css
+grep -A5 '^\.eyebrow {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: var(--color-green-accessible);'
+grep -A5 '^\.equipment-card__family {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: var(--color-green-accessible);'
+grep -q 'URLSearchParams' themes/kerex-ecotec/assets/js/product-filter.js
+grep -q 'allowedFamilies.has' themes/kerex-ecotec/assets/js/product-filter.js
+grep -q 'add_query_arg' themes/kerex-ecotec/front-page.php
+grep -q 'cleanup_conditional_product' tests/smoke.sh
+grep -q 'filemtime( \$asset )' themes/kerex-ecotec/inc/setup.php
+
+empty_product_id=''
+cleanup_conditional_product() {
+	if [[ "${empty_product_id:-}" =~ ^[1-9][0-9]*$ ]]; then
+		docker compose run --rm wpcli post delete "$empty_product_id" --force >/dev/null 2>&1 || true
+	fi
+}
+trap cleanup_conditional_product EXIT
+
+empty_product_id="$(docker compose run --rm wpcli post create --post_type=ke_product --post_status=publish --post_title='Conditional product' --post_name='conditional-product' --porcelain | tr -d '\r')"
+docker compose run --rm wpcli post meta update "$empty_product_id" _ke_specs 'not-an-array'
+docker compose run --rm wpcli post meta update "$empty_product_id" _ke_features 'not-an-array'
+docker compose run --rm wpcli post meta update "$empty_product_id" _ke_applications 'not-an-array'
+docker compose run --rm wpcli post meta update "$empty_product_id" _ke_brochure_url 'javascript:alert(1)'
+empty_detail_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/products/conditional-product/)"
+grep -Eq '<h1[^>]*>Conditional product</h1>' <<<"$empty_detail_html"
+! grep -q 'class="feature-list' <<<"$empty_detail_html"
+! grep -q 'class="spec-table' <<<"$empty_detail_html"
+! grep -q 'class="application-list' <<<"$empty_detail_html"
+! grep -q '브로셔 보기' <<<"$empty_detail_html"
+! grep -q 'javascript:alert' <<<"$empty_detail_html"
+docker compose run --rm wpcli post delete "$empty_product_id" --force >/dev/null
+empty_product_id=''
+bash bin/package-theme.sh
+test -f dist/kerex-ecotec.zip
+unzip -Z1 dist/kerex-ecotec.zip | grep -Fx 'kerex-ecotec/style.css'
+unzip -Z1 dist/kerex-ecotec.zip | grep -Fx 'kerex-ecotec/functions.php'
+grep -Fq '**장비**' README.md
+grep -Fq '**장비 분류**' README.md
+grep -Fq 'docker network create traefik_default' README.md
+grep -Fq 'hosts entry alone is insufficient' README.md
+grep -Fq 'WebP and PNG' README.md

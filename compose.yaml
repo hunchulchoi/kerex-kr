@@ -1,0 +1,64 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wordpress}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-wordpress-demo-2026}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-demo-2026}
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:6.8.2-php8.2-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress-demo-2026}
+    ports:
+      - "8081:80"
+    networks:
+      - default
+      - traefik_default
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.terex.rule: "Host(`terex.devfor.link`)"
+      traefik.http.routers.terex.entrypoints: "web,websecure"
+      traefik.http.services.terex.loadbalancer.server.port: "80"
+      traefik.docker.network: "traefik_default"
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./themes/kerex-ecotec:/var/www/html/wp-content/themes/kerex-ecotec
+
+  wpcli:
+    image: wordpress:cli-2.12-php8.2
+    entrypoint: ["wp"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:-wordpress-demo-2026}
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./themes/kerex-ecotec:/var/www/html/wp-content/themes/kerex-ecotec
+
+volumes:
+  db_data:
+  wordpress_data:
+
+networks:
+  traefik_default:
+    external: true
