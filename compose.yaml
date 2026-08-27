@@ -32,9 +32,9 @@ services:
       - traefik_default
     labels:
       traefik.enable: "true"
-      traefik.http.routers.kerex.rule: "Host(`kerex.devfor.link`)"
-      traefik.http.routers.kerex.entrypoints: "web,websecure"
-      traefik.http.services.kerex.loadbalancer.server.port: "80"
+      traefik.http.routers.terex.rule: "Host(`terex.devfor.link`)"
+      traefik.http.routers.terex.entrypoints: "web,websecure"
+      traefik.http.services.terex.loadbalancer.server.port: "80"
       traefik.docker.network: "traefik_default"
     volumes:
       - wordpress_data:/var/www/html

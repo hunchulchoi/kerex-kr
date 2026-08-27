@@ -14,7 +14,7 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
  */
 class Kerex_Seed_Command {
 	/** Canonical public URL for the demonstration site. */
-	private const SITE_URL = 'https://kerex.devfor.link';
+	private const SITE_URL = 'https://terex.devfor.link';
 
 	/**
 	 * Creates or refreshes the Korean demonstration content.
