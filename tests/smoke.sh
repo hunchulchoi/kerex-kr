@@ -145,3 +145,7 @@ grep -Eq '<h1[^>]*>Conditional product</h1>' <<<"$empty_detail_html"
 ! grep -q '브로셔 보기' <<<"$empty_detail_html"
 ! grep -q 'javascript:alert' <<<"$empty_detail_html"
 docker compose run --rm wpcli post delete "$empty_product_id" --force >/dev/null
+bash bin/package-theme.sh
+test -f dist/kerex-ecotec.zip
+unzip -l dist/kerex-ecotec.zip | grep -q 'kerex-ecotec/style.css'
+unzip -l dist/kerex-ecotec.zip | grep -q 'kerex-ecotec/functions.php'

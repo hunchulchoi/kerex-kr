@@ -1,6 +1,78 @@
 # Kerex Ecotec Korean WordPress MVP
 
-This repository contains a Korean WordPress proposal demonstration inspired by the official Terex Ecotec site. Setup, editing, packaging, and deployment instructions will be expanded during final project documentation.
+Korean-language WordPress proposal MVP for Terex Ecotec equipment. It provides a local Docker Compose environment, an editable Ecotec theme, product archive/detail pages, and a distributable theme ZIP.
+
+## Prerequisites
+
+- Docker Engine with the Docker Compose plugin
+- Bash, `curl`, `zip`, and `unzip`
+- A local host entry or reverse proxy that routes `terex.devfor.link` to this project; the Compose backend is available on port `8081`
+
+## Start the MVP
+
+1. Create local environment settings:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Install WordPress, activate the theme, and seed the Korean demo content:
+
+   ```bash
+   bash bin/bootstrap.sh
+   ```
+
+3. Open the site at `https://terex.devfor.link`. For direct local verification, send the canonical host header to the backend at `http://localhost:8081`.
+
+The WordPress admin is `https://terex.devfor.link/wp-admin/`.
+
+- Username: `admin`
+- Password: `kerex-demo-2026`
+
+## Edit content
+
+In WordPress admin, use **Products** to edit the equipment custom posts and **Product Families** to manage their categories. Each product supports a title, excerpt, featured image, body content, feature list, applications, brochure URL, and newline-delimited specification rows in `label|value` format. Use **Appearance → Menus** for the primary and footer navigation.
+
+To restore the deterministic demo content after editing, sign in as an administrator and run:
+
+```bash
+docker compose run --rm wpcli kerex seed
+```
+
+## Reset a local installation
+
+This removes the local Docker volumes for this project, including the database:
+
+```bash
+docker compose down -v
+bash bin/bootstrap.sh
+bash tests/smoke.sh
+```
+
+## Package the theme
+
+Create a fresh WordPress-installable archive:
+
+```bash
+bash bin/package-theme.sh
+```
+
+The command recreates `dist/kerex-ecotec.zip` from `themes/kerex-ecotec`, excluding editor, OS, and test artifacts. Upload that ZIP from **Appearance → Themes → Add New → Upload Theme** on another WordPress installation.
+
+## Project layout
+
+```text
+bin/                       Bootstrap and package commands
+compose.yaml               WordPress, MariaDB, and WP-CLI services
+themes/kerex-ecotec/       Installable WordPress theme
+tests/smoke.sh             Docker-backed functional checks
+artifacts/screenshots/     Reserved visual verification evidence
+dist/                      Generated theme ZIP (ignored by Git)
+```
+
+## MVP scope
+
+This is a proposal demonstration, not a production deployment. It includes a Korean marketing home page, product-family filtering, product details, administrative editing, idempotent demo seeding, and a theme package. Production work still requires domain/TLS configuration, a dealer-approved content review, proper credential management, backups, security hardening, analytics/privacy decisions, and accessibility and browser QA against the target deployment.
 
 ## Proposal imagery and rights
 
