@@ -1141,6 +1141,265 @@ a {
   font-size: 0.9375rem;
 }
 
+/* Official Ecotec product-detail composition. */
+.product-detail {
+  color: #242424;
+  background: #fff;
+}
+
+.product-breadcrumbs {
+  padding-block: 1.5rem 1rem;
+}
+
+.product-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.product-breadcrumbs li {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  font-family: Montserrat, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.product-breadcrumbs li:not(:last-child)::after {
+  margin-inline: 0.75rem;
+  content: "\203A";
+  font-size: 1.3rem;
+}
+
+.product-breadcrumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-family-intro {
+  padding-block: 0.5rem 1.5rem;
+}
+
+.product-family-intro__card {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background: rgb(246 247 247 / 75%);
+}
+
+.product-family-intro__card h2 {
+  margin: 0 0 2rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.product-family-intro__card p {
+  max-width: 75rem;
+  padding-left: 1.5rem;
+  margin: 0;
+  border-left: 3px solid var(--color-green);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.product-presentation {
+  padding-block: 1.5rem;
+}
+
+.product-presentation__grid {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: #f7f8f8;
+}
+
+.product-gallery,
+.product-presentation__copy {
+  min-width: 0;
+}
+
+.product-gallery__stage {
+  display: grid;
+  min-height: 14.75rem;
+  overflow: hidden;
+  place-items: center;
+  border: 2px solid #e4e6e7;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.product-gallery__stage img {
+  width: 100%;
+  height: 100%;
+  max-height: 40.625rem;
+  object-fit: contain;
+}
+
+.product-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.product-gallery__thumb {
+  position: relative;
+  display: grid;
+  min-height: 5.5rem;
+  padding: 0;
+  overflow: hidden;
+  place-items: center;
+  border: 2px solid #d8dcdd;
+  border-radius: 1rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.product-gallery__thumb.is-active,
+.product-gallery__thumb:hover {
+  border-color: var(--color-green);
+}
+
+.product-gallery__thumb img {
+  width: 100%;
+  height: 5.5rem;
+  object-fit: cover;
+}
+
+.product-gallery__video span {
+  position: absolute;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: #fff;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-green);
+}
+
+.product-presentation__copy {
+  padding-block: 1rem;
+}
+
+.product-presentation__copy h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.08;
+}
+
+.product-presentation__body {
+  color: #3f4142;
+  line-height: 1.7;
+}
+
+.product-presentation__body p:first-child {
+  margin-top: 0;
+}
+
+.product-presentation__actions {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1.5rem;
+}
+
+.product-documentation {
+  padding-block: 2.5rem;
+}
+
+.product-documentation > h2,
+.related-products > h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.unit-toggle {
+  display: inline-grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.25rem;
+  padding: 0.375rem;
+  margin-bottom: 1.5rem;
+  border-radius: 2rem;
+  background: #eef0f0;
+  font-size: 0.875rem;
+}
+
+.unit-toggle button {
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 2rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.unit-toggle button.is-active {
+  color: #fff;
+  background: var(--color-green);
+}
+
+.product-gallery__stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.product-documentation__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.product-spec-accordion details,
+.product-downloads details {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #f7f8f8;
+  box-shadow: 0 0.2rem 0.8rem rgb(0 0 0 / 6%);
+}
+
+.product-spec-accordion summary,
+.product-downloads summary {
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.product-spec-accordion dl {
+  margin: 0;
+}
+
+.product-spec-accordion dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  border-top: 1px solid #dde0e1;
+}
+
+.product-spec-accordion dt,
+.product-spec-accordion dd {
+  padding: 1rem 1.5rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.product-spec-accordion dd {
+  font-weight: 700;
+}
+
+.product-downloads a {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid #dde0e1;
+  color: inherit;
+}
+
+.product-detail .related-products {
+  padding-block: 2.5rem 4rem;
+  background: transparent;
+}
+
 .site-main > article,
 .site-main > .empty-state {
   padding-block-end: 3rem;
@@ -1331,6 +1590,20 @@ a {
 
   .feature-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .product-presentation__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-gallery__stage {
+    min-height: 40.625rem;
+  }
+
+  .product-documentation__grid {
+    grid-template-columns: minmax(0, 2fr) minmax(17rem, 1fr);
   }
 }
 

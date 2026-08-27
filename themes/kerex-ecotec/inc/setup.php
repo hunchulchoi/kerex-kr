@@ -45,5 +45,8 @@ function kerex_enqueue_assets(): void {
 	wp_enqueue_script( 'kerex-navigation', get_template_directory_uri() . '/assets/js/navigation.js', array(), kerex_asset_version( 'assets/js/navigation.js' ), true );
 	wp_enqueue_script( 'kerex-product-filter', get_template_directory_uri() . '/assets/js/product-filter.js', array(), kerex_asset_version( 'assets/js/product-filter.js' ), true );
 	wp_enqueue_script( 'kerex-video-modal', get_template_directory_uri() . '/assets/js/video-modal.js', array(), kerex_asset_version( 'assets/js/video-modal.js' ), true );
+	if ( is_singular( 'ke_product' ) ) {
+		wp_enqueue_script( 'kerex-product-detail', get_template_directory_uri() . '/assets/js/product-detail.js', array(), kerex_asset_version( 'assets/js/product-detail.js' ), true );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'kerex_enqueue_assets' );
