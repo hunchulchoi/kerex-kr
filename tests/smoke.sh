@@ -18,7 +18,7 @@ docker compose run --rm wpcli eval '$id=wp_insert_post(array("post_type"=>"ke_pr
 docker compose run --rm wpcli eval '$legacy=get_page_by_path("tc-424x",OBJECT,"ke_product"); if (!$legacy) { $result=wp_insert_post(array("post_type"=>"ke_product","post_status"=>"publish","post_title"=>"TC 424X","post_name"=>"tc-424x"),true); exit(is_wp_error($result) ? 1 : 0); }'
 docker compose run --rm wpcli kerex seed
 docker compose run --rm wpcli kerex seed
-docker compose run --rm wpcli eval '$product_images=array("tbg-630"=>"product-shredding.webp","phoenix-2100t"=>"product-screening.webp","twh-220"=>"product-handling.webp","tsc-80t"=>"product-conveying.webp","tms-320"=>"product-separating.webp"); foreach ($product_images as $slug=>$image) { $product=get_page_by_path($slug,OBJECT,"ke_product"); if (!$product || has_post_thumbnail($product->ID)) { exit(1); } $markup=kerex_equipment_image($product->ID); if (!str_contains($markup,$image) || str_contains($markup,"equipment-placeholder.svg")) { exit(1); } } exit(0);'
+docker compose run --rm wpcli eval '$product_images=array("tbg-630"=>"product-tbg-630.png","phoenix-2100t"=>"product-phoenix-2100t.png","twh-220"=>"product-handling.webp","tsc-80t"=>"product-conveying.webp","tms-320"=>"product-separating.webp"); foreach ($product_images as $slug=>$image) { $product=get_page_by_path($slug,OBJECT,"ke_product"); if (!$product || has_post_thumbnail($product->ID)) { exit(1); } $markup=kerex_equipment_image($product->ID); if (!str_contains($markup,$image) || str_contains($markup,"equipment-placeholder.svg")) { exit(1); } } exit(0);'
 test "$(docker compose run --rm wpcli option get home | tr -d '\r')" = 'https://terex.devfor.link'
 test "$(docker compose run --rm wpcli option get siteurl | tr -d '\r')" = 'https://terex.devfor.link'
 site_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/)"
@@ -77,6 +77,8 @@ image_source_urls=(
 	'https://www.terex.com/images/librariesprovider6/default-album/txs-350_hero-image.tmb-1920x.jpg?sfvrsn=7361eecf_6'
 	'https://www.terex.com/images/librariesprovider6/default-album/tds-v20-card-image.png?sfvrsn=115d9686_2'
 	'https://www.terex.com/images/librariesprovider6/default-album/phoenix-3300-card-image.png?sfvrsn=2439e186_2'
+	'https://www.terex.com/images/librariesprovider6/default-album/ecotec-tbg-630-high-speed-shredder-main.png?sfvrsn=1806f3fe_5'
+	'https://www.terex.com/images/librariesprovider6/default-album/ecotec-phoenix-2100t-trommel-screener-main.png?sfvrsn=f7099a03_3'
 	'https://www.terex.com/images/librariesprovider6/default-album/twh_220_01-(2).png?sfvrsn=d3955214_2'
 	'https://www.terex.com/images/librariesprovider6/default-album/tsc-80t-card-image.png?sfvrsn=89fac527_2'
 	'https://www.terex.com/images/librariesprovider6/default-album/tms-320-card-image.png?sfvrsn=6385bdb_2'
@@ -150,5 +152,7 @@ grep -Eq '<h1[^>]*>Conditional product</h1>' <<<"$empty_detail_html"
 docker compose run --rm wpcli post delete "$empty_product_id" --force >/dev/null
 bash bin/package-theme.sh
 test -f dist/kerex-ecotec.zip
-unzip -l dist/kerex-ecotec.zip | grep -q 'kerex-ecotec/style.css'
-unzip -l dist/kerex-ecotec.zip | grep -q 'kerex-ecotec/functions.php'
+unzip -Z1 dist/kerex-ecotec.zip | grep -Fx 'kerex-ecotec/style.css'
+unzip -Z1 dist/kerex-ecotec.zip | grep -Fx 'kerex-ecotec/functions.php'
+grep -Fq '**장비**' README.md
+grep -Fq '**장비 분류**' README.md

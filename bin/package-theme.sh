@@ -18,7 +18,8 @@ rm -f "$archive_tmp"
 
 mapfile -t package_files < <(
 	cd "$project_root"
-	find "$theme_relative_path" -type f \
+	cd themes
+	find "$(basename "$theme_relative_path")" -type f \
 		! -name '.DS_Store' \
 		! -name 'Thumbs.db' \
 		! -path '*/.git/*' \
@@ -37,7 +38,7 @@ if (( ${#package_files[@]} == 0 )); then
 fi
 
 (
-	cd "$project_root"
+	cd "$project_root/themes"
 	zip -X -q "$archive_tmp" "${package_files[@]}"
 )
 mv -f "$archive_tmp" "$archive"

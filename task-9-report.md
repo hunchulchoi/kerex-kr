@@ -23,3 +23,10 @@
 - Made specification tables fit narrow viewports and wrap long values.
 - Added focused smoke assertions for the image fallback mapping and responsive specification-table declarations.
 - Shell syntax, JavaScript syntax, package checks, static assertions, and `git diff --check` passed. Host PHP is unavailable and Docker socket access was denied, so container PHP lint and the Docker-backed smoke test remain controller verification items.
+
+## Visual fix round 2
+
+- Corrected the package root so ZIP entries start with `kerex-ecotec/`, with exact-path smoke assertions for `style.css` and `functions.php`.
+- Added the official local TBG 630 and Phoenix 2100T PNG assets (67 KB and 53 KB), updated their fallback mappings, and documented their exact source URLs.
+- Updated the admin editing workflow labels to **장비** and **장비 분류**.
+- Package, ZIP-path, asset-size, shell syntax, JavaScript syntax, README, and static mapping checks passed. Docker-backed smoke remains blocked by denied Docker socket access in this worker.

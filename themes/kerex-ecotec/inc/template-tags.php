@@ -23,8 +23,8 @@ function kerex_equipment_image( int $post_id, string $size = 'large' ): string {
 	}
 
 	$product_images = array(
-		'tbg-630'      => 'product-shredding.webp',
-		'phoenix-2100t' => 'product-screening.webp',
+		'tbg-630'      => 'product-tbg-630.png',
+		'phoenix-2100t' => 'product-phoenix-2100t.png',
 		'twh-220'      => 'product-handling.webp',
 		'tsc-80t'      => 'product-conveying.webp',
 		'tms-320'      => 'product-separating.webp',

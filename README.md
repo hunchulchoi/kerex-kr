@@ -31,7 +31,7 @@ The WordPress admin is `https://terex.devfor.link/wp-admin/`.
 
 ## Edit content
 
-In WordPress admin, use **Products** to edit the equipment custom posts and **Product Families** to manage their categories. Each product supports a title, excerpt, featured image, body content, feature list, applications, brochure URL, and newline-delimited specification rows in `label|value` format. Use **Appearance → Menus** for the primary and footer navigation.
+In WordPress admin, use **장비** to edit the equipment custom posts and **장비 분류** to manage their categories. Each product supports a title, excerpt, featured image, body content, feature list, applications, brochure URL, and newline-delimited specification rows in `label|value` format. Use **Appearance → Menus** for the primary and footer navigation.
 
 To restore the deterministic demo content after editing, sign in as an administrator and run:
 
@@ -81,6 +81,8 @@ The theme serves optimized local WebP copies of publicly available imagery from 
 - `hero-ecotec.webp`: `https://www.terex.com/images/librariesprovider6/default-album/txs-350_hero-image.tmb-1920x.jpg?sfvrsn=7361eecf_6`
 - `product-shredding.webp`: `https://www.terex.com/images/librariesprovider6/default-album/tds-v20-card-image.png?sfvrsn=115d9686_2`
 - `product-screening.webp`: `https://www.terex.com/images/librariesprovider6/default-album/phoenix-3300-card-image.png?sfvrsn=2439e186_2`
+- `product-tbg-630.png`: `https://www.terex.com/images/librariesprovider6/default-album/ecotec-tbg-630-high-speed-shredder-main.png?sfvrsn=1806f3fe_5`
+- `product-phoenix-2100t.png`: `https://www.terex.com/images/librariesprovider6/default-album/ecotec-phoenix-2100t-trommel-screener-main.png?sfvrsn=f7099a03_3`
 - `product-handling.webp`: `https://www.terex.com/images/librariesprovider6/default-album/twh_220_01-(2).png?sfvrsn=d3955214_2`
 - `product-conveying.webp`: `https://www.terex.com/images/librariesprovider6/default-album/tsc-80t-card-image.png?sfvrsn=89fac527_2`
 - `product-separating.webp`: `https://www.terex.com/images/librariesprovider6/default-album/tms-320-card-image.png?sfvrsn=6385bdb_2`
