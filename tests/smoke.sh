@@ -178,6 +178,22 @@ grep -q 'href="#main-content"' <<<"$detail_html"
 grep -q '<main id="main-content"' <<<"$detail_html"
 ! grep -q 'class="product-hero' <<<"$detail_html"
 ! grep -q 'class="feature-list' <<<"$detail_html"
+
+tbg_detail_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/products/tbg-630/)"
+grep -Eq '<h1[^>]*>TBG 630</h1>' <<<"$tbg_detail_html"
+grep -q '>고속 파쇄기<' <<<"$tbg_detail_html"
+grep -q '중대형 바이오매스 및 녹지 폐기물 처리 업체를 위한' <<<"$tbg_detail_html"
+grep -q 'Scania DC16 493 kW' <<<"$tbg_detail_html"
+grep -q 'Scania DC16 661 HP' <<<"$tbg_detail_html"
+grep -q '>35,600 kg<' <<<"$tbg_detail_html"
+grep -q '>78,485 lbs<' <<<"$tbg_detail_html"
+grep -q 'data-gallery-select' <<<"$tbg_detail_html"
+test "$(grep -o 'data-gallery-select' <<<"$tbg_detail_html" | wc -l)" -eq 12
+grep -q '정비용 점검 통로(워크웨이)' <<<"$tbg_detail_html"
+grep -q '엔진(Tier 4 Final)' <<<"$tbg_detail_html"
+grep -q '1IYQ5DaYUUw' <<<"$tbg_detail_html"
+grep -q 'tbg-630_brochure_web_en_r1.pdf?sfvrsn=72afe795_5' <<<"$tbg_detail_html"
+! grep -q '중대형 바이오매스 및 임목·조경 폐기물 처리 현장을 위한' <<<"$tbg_detail_html"
 grep -q 'overflow-wrap: anywhere;' themes/kerex-ecotec/assets/css/components.css
 grep -q 'min-width: 0;' themes/kerex-ecotec/assets/css/components.css
 grep -q -- '--color-green-accessible:' themes/kerex-ecotec/assets/css/components.css
