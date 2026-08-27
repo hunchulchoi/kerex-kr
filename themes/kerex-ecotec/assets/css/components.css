@@ -405,6 +405,16 @@ a {
   margin-bottom: 0;
 }
 
+.dealer-cta__actions {
+  --cluster-space: 1.25rem;
+}
+
+.dealer-cta__secondary {
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-underline-offset: 0.25em;
+}
+
 .site-footer {
   color: var(--color-white);
   background: var(--color-black);

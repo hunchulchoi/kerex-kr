@@ -8,7 +8,9 @@
 $front_page_id  = (int) get_option( 'page_on_front' );
 $front_page_url = $front_page_id ? get_permalink( $front_page_id ) : home_url( '/' );
 $products_url   = get_post_type_archive_link( 'ke_product' );
-$privacy_url    = get_privacy_policy_url();
+$dealer_url     = 'https://www.terex.com/ecotec/en/find-a-dealer';
+$privacy_url    = 'https://www.terex.com/en/terms-and-privacy/privacy-policy';
+$terms_url      = 'https://www.terex.com/en/terms-and-privacy/terms-of-use';
 ?>
 <aside id="support" class="dealer-cta" aria-labelledby="dealer-cta-title">
 	<div class="container dealer-cta__inner">
@@ -17,7 +19,10 @@ $privacy_url    = get_privacy_policy_url();
 			<h2 id="dealer-cta-title"><?php esc_html_e( '가까운 Ecotec 딜러 찾기', 'kerex-ecotec' ); ?></h2>
 			<p><?php esc_html_e( '장비 선택부터 현장 지원까지 국내 전문가와 상담하세요.', 'kerex-ecotec' ); ?></p>
 		</div>
-		<a class="button button--dark" href="<?php echo esc_url( $products_url ? $products_url : home_url( '/products/' ) ); ?>"><?php esc_html_e( '장비 라인업 보기', 'kerex-ecotec' ); ?></a>
+		<div class="cluster dealer-cta__actions">
+			<a class="button button--dark" href="<?php echo esc_url( $dealer_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '공식 딜러 찾기', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a>
+			<a class="dealer-cta__secondary" href="<?php echo esc_url( $products_url ? $products_url : home_url( '/products/' ) ); ?>"><?php esc_html_e( '장비 라인업 보기', 'kerex-ecotec' ); ?></a>
+		</div>
 	</div>
 </aside>
 
@@ -64,7 +69,7 @@ $privacy_url    = get_privacy_policy_url();
 			</ul>
 		</div>
 
-		<div class="footer-links">
+		<div id="about" class="footer-links">
 			<h2>About</h2>
 			<ul>
 				<li><a href="<?php echo esc_url( $front_page_url . '#about' ); ?>"><?php esc_html_e( '회사 소개', 'kerex-ecotec' ); ?></a></li>
@@ -76,8 +81,8 @@ $privacy_url    = get_privacy_policy_url();
 	<div id="site-legal" class="container site-footer__legal">
 		<p>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> TEREX ECOTEC KOREA. <?php esc_html_e( 'All rights reserved.', 'kerex-ecotec' ); ?></p>
 		<ul>
-			<li><a href="<?php echo esc_url( $privacy_url ? $privacy_url : '#site-legal' ); ?>"><?php esc_html_e( '개인정보 처리 안내', 'kerex-ecotec' ); ?></a></li>
-			<li><a href="#site-legal"><?php esc_html_e( '이용 조건', 'kerex-ecotec' ); ?></a></li>
+			<li><a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '개인정보 처리 안내', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a></li>
+			<li><a href="<?php echo esc_url( $terms_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '이용 조건', 'kerex-ecotec' ); ?><span class="screen-reader-text"><?php esc_html_e( '(새 창)', 'kerex-ecotec' ); ?></span></a></li>
 		</ul>
 	</div>
 </footer>
