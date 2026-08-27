@@ -863,8 +863,9 @@ a {
 
 .spec-table {
   width: 100%;
-  min-width: 32rem;
+  min-width: 0;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 
 .spec-table th,
@@ -873,6 +874,7 @@ a {
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--color-gray-100);
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .spec-table th {

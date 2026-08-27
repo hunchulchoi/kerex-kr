@@ -6,7 +6,7 @@
  */
 
 /**
- * Returns featured equipment imagery or the branded fallback image.
+ * Returns featured equipment imagery, a local product image, or the branded fallback image.
  *
  * @param int    $post_id Equipment post ID.
  * @param string $size    Registered WordPress image size.
@@ -19,6 +19,23 @@ function kerex_equipment_image( int $post_id, string $size = 'large' ): string {
 				$size,
 				array( 'alt' => get_the_title( $post_id ) )
 			)
+		);
+	}
+
+	$product_images = array(
+		'tbg-630'      => 'product-shredding.webp',
+		'phoenix-2100t' => 'product-screening.webp',
+		'twh-220'      => 'product-handling.webp',
+		'tsc-80t'      => 'product-conveying.webp',
+		'tms-320'      => 'product-separating.webp',
+	);
+	$product_slug   = (string) get_post_field( 'post_name', $post_id );
+
+	if ( isset( $product_images[ $product_slug ] ) ) {
+		return sprintf(
+			'<img src="%1$s" alt="%2$s" class="equipment-image">',
+			esc_url( get_template_directory_uri() . '/assets/images/' . $product_images[ $product_slug ] ),
+			esc_attr( get_the_title( $post_id ) )
 		);
 	}
 

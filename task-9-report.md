@@ -16,3 +16,10 @@
 ## Deferred
 
 - Chromium/Playwright visual and keyboard verification was intentionally not run; it is assigned to the controller.
+
+## Visual fix round 1
+
+- Added seeded-product image fallbacks for TBG 630, Phoenix 2100T, TWH 220, TSC 80T, and TMS 320. Featured images still take precedence, and the generic SVG remains the fallback for unknown products.
+- Made specification tables fit narrow viewports and wrap long values.
+- Added focused smoke assertions for the image fallback mapping and responsive specification-table declarations.
+- Shell syntax, JavaScript syntax, package checks, static assertions, and `git diff --check` passed. Host PHP is unavailable and Docker socket access was denied, so container PHP lint and the Docker-backed smoke test remain controller verification items.

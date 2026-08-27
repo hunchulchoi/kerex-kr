@@ -18,6 +18,7 @@ docker compose run --rm wpcli eval '$id=wp_insert_post(array("post_type"=>"ke_pr
 docker compose run --rm wpcli eval '$legacy=get_page_by_path("tc-424x",OBJECT,"ke_product"); if (!$legacy) { $result=wp_insert_post(array("post_type"=>"ke_product","post_status"=>"publish","post_title"=>"TC 424X","post_name"=>"tc-424x"),true); exit(is_wp_error($result) ? 1 : 0); }'
 docker compose run --rm wpcli kerex seed
 docker compose run --rm wpcli kerex seed
+docker compose run --rm wpcli eval '$product_images=array("tbg-630"=>"product-shredding.webp","phoenix-2100t"=>"product-screening.webp","twh-220"=>"product-handling.webp","tsc-80t"=>"product-conveying.webp","tms-320"=>"product-separating.webp"); foreach ($product_images as $slug=>$image) { $product=get_page_by_path($slug,OBJECT,"ke_product"); if (!$product || has_post_thumbnail($product->ID)) { exit(1); } $markup=kerex_equipment_image($product->ID); if (!str_contains($markup,$image) || str_contains($markup,"equipment-placeholder.svg")) { exit(1); } } exit(0);'
 test "$(docker compose run --rm wpcli option get home | tr -d '\r')" = 'https://terex.devfor.link'
 test "$(docker compose run --rm wpcli option get siteurl | tr -d '\r')" = 'https://terex.devfor.link'
 site_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/)"
@@ -131,6 +132,8 @@ grep -q 'href="#support"' <<<"$detail_html"
 grep -q 'href="https://www.terex.com/docs/librariesprovider6/default-document-library/phoenix-2100t_brochure_web_en_r0.pdf?sfvrsn=39528475_1" target="_blank" rel="noopener noreferrer"' <<<"$detail_html"
 grep -q 'href="#main-content"' <<<"$detail_html"
 grep -q '<main id="main-content"' <<<"$detail_html"
+grep -q 'overflow-wrap: anywhere;' themes/kerex-ecotec/assets/css/components.css
+grep -q 'min-width: 0;' themes/kerex-ecotec/assets/css/components.css
 
 empty_product_id="$(docker compose run --rm wpcli post create --post_type=ke_product --post_status=publish --post_title='Conditional product' --post_name='conditional-product' --porcelain | tr -d '\r')"
 docker compose run --rm wpcli post meta update "$empty_product_id" _ke_specs 'not-an-array'
