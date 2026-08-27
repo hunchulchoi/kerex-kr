@@ -22,15 +22,21 @@ $front_page_url = $front_page_id ? get_permalink( $front_page_id ) : home_url( '
 <header class="site-header">
 	<div class="container site-header__inner">
 		<a class="site-brand" href="<?php echo esc_url( $front_page_url ); ?>" rel="home">
-			<img class="site-brand__logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/ecotec-logo-full-colour.png' ); ?>" alt="<?php esc_attr_e( 'Terex Ecotec', 'kerex-ecotec' ); ?>" width="300" height="57">
+			<img class="site-brand__logo site-brand__logo--desktop" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/ecotec-logo-all-white.png' ); ?>" alt="<?php esc_attr_e( 'Terex Ecotec', 'kerex-ecotec' ); ?>" width="300" height="57">
+			<img class="site-brand__logo site-brand__logo--mobile" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/ecotec-logo-full-colour.png' ); ?>" alt="" width="300" height="57">
 			<span class="screen-reader-text"><?php esc_html_e( 'Ecotec 홈', 'kerex-ecotec' ); ?></span>
 		</a>
 
 		<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( '기본 메뉴', 'kerex-ecotec' ); ?>">
-			<button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">
-				<span class="menu-toggle__icon" aria-hidden="true"></span>
-				<span class="menu-toggle__label"><?php esc_html_e( '메뉴', 'kerex-ecotec' ); ?></span>
-			</button>
+			<div class="mobile-bottom-navigation">
+				<a href="<?php echo esc_url( $front_page_url ); ?>"><?php esc_html_e( '홈', 'kerex-ecotec' ); ?></a>
+				<a href="<?php echo esc_url( get_post_type_archive_link( 'ke_product' ) ); ?>"><?php esc_html_e( '제품', 'kerex-ecotec' ); ?></a>
+				<a href="https://www.terex.com/ecotec/en/find-a-dealer" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '딜러', 'kerex-ecotec' ); ?></a>
+				<button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">
+					<span class="menu-toggle__icon" aria-hidden="true"></span>
+					<span class="menu-toggle__label"><?php esc_html_e( '메뉴', 'kerex-ecotec' ); ?></span>
+				</button>
+			</div>
 			<?php
 			wp_nav_menu(
 				array(

@@ -108,6 +108,11 @@ a {
   margin-inline: auto;
 }
 
+.home .container {
+  width: calc(100% - 2rem);
+  max-width: 120rem;
+}
+
 .section {
   padding-block: var(--space-section);
 }
@@ -231,6 +236,9 @@ a {
   position: fixed;
   right: 0;
   left: 0;
+  height: 0;
+  border: 0;
+  background: transparent;
 }
 
 .site-header__inner {
@@ -257,6 +265,24 @@ a {
   display: block;
   width: clamp(9.5rem, 15vw, 13.5rem);
   height: auto;
+}
+
+.site-brand__logo--desktop {
+  display: none;
+}
+
+.home .site-header__inner {
+  min-height: 0;
+}
+
+.home .site-brand {
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+}
+
+.home .site-brand__logo--mobile {
+  width: 8rem;
 }
 
 .site-brand__terex,
@@ -362,6 +388,48 @@ a {
 
 .navigation-ready .menu-toggle {
   display: inline-flex;
+}
+
+.mobile-bottom-navigation {
+  position: fixed;
+  z-index: 110;
+  right: 50%;
+  bottom: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 2rem;
+  background: var(--color-white);
+  box-shadow: 0 0.75rem 2.5rem rgb(17 17 17 / 24%);
+  transform: translateX(50%);
+}
+
+.mobile-bottom-navigation > a,
+.mobile-bottom-navigation .menu-toggle {
+  display: inline-flex;
+  min-width: 3.5rem;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  color: var(--color-black);
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mobile-bottom-navigation .menu-toggle__icon {
+  display: none;
+}
+
+.home .navigation-ready .main-navigation .primary-menu {
+  position: fixed;
+  top: auto;
+  right: 1rem;
+  bottom: 7.75rem;
 }
 
 .navigation-ready .main-navigation .primary-menu {
@@ -1271,9 +1339,36 @@ a {
 }
 
 @media (min-width: 64rem) {
+  .home .site-header {
+    height: 3.5rem;
+    border: 0;
+    color: var(--color-white);
+    background: var(--color-green);
+  }
+
   .site-header__inner {
     grid-template-columns: auto 1fr auto;
     min-height: 6rem;
+  }
+
+  .home .site-header__inner {
+    min-height: 3.5rem;
+  }
+
+  .home .site-brand {
+    position: static;
+  }
+
+  .home .site-brand__logo--desktop {
+    display: block;
+    width: 12.75rem;
+    max-height: 2.5rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .home .site-brand__logo--mobile {
+    display: none;
   }
 
   .main-navigation {
@@ -1282,6 +1377,10 @@ a {
 
   .menu-toggle,
   .navigation-ready .menu-toggle {
+    display: none;
+  }
+
+  .mobile-bottom-navigation {
     display: none;
   }
 
@@ -1296,9 +1395,35 @@ a {
     box-shadow: none;
   }
 
+  .home .main-navigation .primary-menu {
+    background: transparent;
+  }
+
   .main-navigation a {
     position: relative;
     padding: 1.25rem 0.85rem;
+  }
+
+  .home .main-navigation a {
+    padding: 1rem;
+    color: var(--color-white);
+  }
+
+  .home .main-navigation a:hover,
+  .home .main-navigation .current-menu-item > a {
+    color: var(--color-white);
+  }
+
+  .home .main-navigation a::after {
+    right: 1rem;
+    bottom: 0.45rem;
+    left: 1rem;
+    height: 2px;
+    background: var(--color-white);
+  }
+
+  .home .header-cta {
+    display: none;
   }
 
   .main-navigation a::after {

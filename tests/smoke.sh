@@ -72,8 +72,10 @@ grep -q '뛰어난 정비성을 제공하여 현장 작업 조건에 최적화�
 grep -q 'ecotec-tbg-530t.png' <<<"$home_html"
 test "$(grep -o 'class="product-family-card' <<<"$home_html" | wc -l)" -eq 5
 test "$(grep -o 'class="product-range-title-card' <<<"$home_html" | wc -l)" -eq 1
-grep -q 'class="site-brand__logo"' <<<"$home_html"
+grep -q 'site-brand__logo' <<<"$home_html"
 grep -q 'ecotec-logo-full-colour.png' <<<"$home_html"
+grep -q 'ecotec-logo-all-white.png' <<<"$home_html"
+grep -q 'class="mobile-bottom-navigation"' <<<"$home_html"
 grep -q '>적용 분야<' <<<"$home_html"
 grep -q 'class="video-modal"' <<<"$home_html"
 grep -q 'role="dialog"' <<<"$home_html"
@@ -169,6 +171,13 @@ grep -q '^\.family-card__media::after {' themes/kerex-ecotec/assets/css/componen
 grep -A5 '^\.family-card__media::after {' themes/kerex-ecotec/assets/css/components.css | grep -q 'linear-gradient'
 grep -A5 '^\.product-family-card:hover \.circle-arrow {' themes/kerex-ecotec/assets/css/components.css | grep -q 'translateX(0.25rem)'
 grep -A3 '^\.home-video {' themes/kerex-ecotec/assets/css/components.css | grep -q 'background: #464648;'
+grep -q '^\.home \.container {' themes/kerex-ecotec/assets/css/components.css
+! grep -A4 '^\.home \.container {' themes/kerex-ecotec/assets/css/components.css | grep -q '73.75rem'
+grep -q 'background: var(--color-green);' themes/kerex-ecotec/assets/css/components.css
+grep -q 'height: 3.5rem;' themes/kerex-ecotec/assets/css/components.css
+grep -q '^\.mobile-bottom-navigation {' themes/kerex-ecotec/assets/css/components.css
+grep -A3 '^  \.home \.main-navigation \.primary-menu {' themes/kerex-ecotec/assets/css/components.css | grep -q 'background: transparent;'
+grep -A4 '^\.home \.site-brand {' themes/kerex-ecotec/assets/css/components.css | grep -q 'left: 2rem;'
 grep -q 'URLSearchParams' themes/kerex-ecotec/assets/js/product-filter.js
 grep -q 'allowedFamilies.has' themes/kerex-ecotec/assets/js/product-filter.js
 grep -q 'add_query_arg' themes/kerex-ecotec/front-page.php
