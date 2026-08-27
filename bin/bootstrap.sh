@@ -3,7 +3,7 @@ set -euo pipefail
 
 docker compose up -d db wordpress
 docker compose run --rm wpcli core install \
-  --url=http://localhost:8080 --title='TEREX ECOTEC KOREA' \
+  --url=http://localhost:8081 --title='TEREX ECOTEC KOREA' \
   --admin_user=admin --admin_password=kerex-demo-2026 \
   --admin_email=admin@example.test --skip-email
 docker compose run --rm wpcli theme activate kerex-ecotec
