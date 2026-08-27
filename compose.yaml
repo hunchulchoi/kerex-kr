@@ -33,6 +33,7 @@ services:
 
   wpcli:
     image: wordpress:cli-2.12-php8.2
+    entrypoint: ["wp"]
     depends_on:
       db:
         condition: service_healthy
