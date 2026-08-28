@@ -24,8 +24,9 @@ test "$(docker compose run --rm wpcli option get home | tr -d '\r')" = 'https://
 test "$(docker compose run --rm wpcli option get siteurl | tr -d '\r')" = 'https://terex.devfor.link'
 site_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/)"
 grep -q 'Ecotec 한국어 안내' <<<"$site_html"
-grep -q 'rel="icon" type="image/x-icon"' <<<"$site_html"
-grep -q 'https://www.terex.com/Assets/Icons/ecotec/favicon.ico' <<<"$site_html"
+grep -q 'rel="icon" type="image/png" sizes="32x32" href="https://www.terex.com/Assets/Icons/ecotec/favicon-32x32.png"' <<<"$site_html"
+grep -q 'rel="icon" type="image/png" sizes="16x16" href="https://www.terex.com/Assets/Icons/ecotec/favicon-16x16.png"' <<<"$site_html"
+grep -q 'rel="apple-touch-icon" sizes="180x180" href="https://www.terex.com/Assets/Icons/ecotec/apple-touch-icon.png"' <<<"$site_html"
 test "$(docker compose run --rm wpcli post list --post_type=ke_product --format=count | tr -d '\r')" = '5'
 test "$(docker compose run --rm wpcli term list ke_product_family --format=count | tr -d '\r')" = '6'
 docker compose run --rm wpcli option get page_on_front | grep -Eq '^[1-9][0-9]*$'

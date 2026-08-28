@@ -40,11 +40,11 @@ add_action( 'after_setup_theme', 'kerex_theme_setup' );
  * Prints the official Ecotec logo as the browser icon.
  */
 function kerex_site_icon(): void {
-	$favicon_url   = 'https://www.terex.com/Assets/Icons/ecotec/favicon.ico';
-	$touch_icon_url = get_template_directory_uri() . '/assets/images/ecotec-logo-full-colour.png';
+	$favicon_base = 'https://www.terex.com/Assets/Icons/ecotec/';
 	?>
-	<link rel="icon" type="image/x-icon" href="<?php echo esc_url( $favicon_url ); ?>">
-	<link rel="apple-touch-icon" href="<?php echo esc_url( $touch_icon_url ); ?>">
+	<link rel="icon" type="image/png" sizes="32x32" href="<?php echo esc_url( $favicon_base . 'favicon-32x32.png' ); ?>">
+	<link rel="icon" type="image/png" sizes="16x16" href="<?php echo esc_url( $favicon_base . 'favicon-16x16.png' ); ?>">
+	<link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( $favicon_base . 'apple-touch-icon.png' ); ?>">
 	<?php
 }
 add_action( 'wp_head', 'kerex_site_icon', 1 );
