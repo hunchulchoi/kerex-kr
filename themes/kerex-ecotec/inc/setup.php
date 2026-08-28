@@ -37,6 +37,18 @@ function kerex_theme_setup(): void {
 add_action( 'after_setup_theme', 'kerex_theme_setup' );
 
 /**
+ * Prints the official Ecotec logo as the browser icon.
+ */
+function kerex_site_icon(): void {
+	$favicon_url = get_template_directory_uri() . '/assets/images/ecotec-logo-full-colour.png';
+	?>
+	<link rel="icon" type="image/png" href="<?php echo esc_url( $favicon_url ); ?>">
+	<link rel="apple-touch-icon" href="<?php echo esc_url( $favicon_url ); ?>">
+	<?php
+}
+add_action( 'wp_head', 'kerex_site_icon', 1 );
+
+/**
  * Enqueues theme presentation assets.
  */
 function kerex_enqueue_assets(): void {
