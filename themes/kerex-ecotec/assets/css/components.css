@@ -1094,6 +1094,12 @@ a {
   color: var(--color-black);
 }
 
+.main-navigation .mega-panel a:hover,
+.main-navigation .mega-panel a:focus-visible {
+  color: var(--color-black);
+  background: var(--color-gray-100);
+}
+
 .product-filter-list {
   display: flex;
   flex-wrap: wrap;
