@@ -36,6 +36,12 @@ $family_config = array(
 		'image' => 'product-separating.webp',
 		'height' => 390,
 	),
+	'composting' => array(
+		'label' => 'WINDROW TURNERS',
+		'image' => 'https://www.terex.com/images/librariesprovider6/product-images/tct630_01-(1).png?sfvrsn=3b960ce8_4',
+		'height' => 390,
+		'url' => $products_url . '#family-퇴비-교반기',
+	),
 );
 
 $family_products = array();
@@ -94,12 +100,13 @@ foreach ( $products_query->posts as $product ) {
 						continue;
 					}
 
-					$card_url = add_query_arg( 'family', sanitize_key( $family_slug ), $products_url );
+					$card_url = $family['url'] ?? add_query_arg( 'family', sanitize_key( $family_slug ), $products_url );
+					$image_url = str_starts_with( $family['image'], 'https://' ) ? $family['image'] : $assets_url . '/' . $family['image'];
 					$product  = $family_products[ $family_slug ] ?? null;
 					?>
 					<a class="product-family-card" href="<?php echo esc_url( $card_url ); ?>">
 						<span class="family-card__media">
-							<img src="<?php echo esc_url( $assets_url . '/' . $family['image'] ); ?>" alt="<?php echo esc_attr( $term->name ); ?>" width="462" height="<?php echo esc_attr( (string) $family['height'] ); ?>" loading="lazy">
+							<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $term->name ); ?>" width="462" height="<?php echo esc_attr( (string) $family['height'] ); ?>" loading="lazy">
 						</span>
 						<span class="family-card__body">
 							<strong><?php echo esc_html( $term->name ); ?></strong>

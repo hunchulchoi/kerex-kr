@@ -25,7 +25,7 @@ test "$(docker compose run --rm wpcli option get siteurl | tr -d '\r')" = 'https
 site_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/)"
 grep -q 'Ecotec 한국어 안내' <<<"$site_html"
 test "$(docker compose run --rm wpcli post list --post_type=ke_product --format=count | tr -d '\r')" = '5'
-test "$(docker compose run --rm wpcli term list ke_product_family --format=count | tr -d '\r')" = '5'
+test "$(docker compose run --rm wpcli term list ke_product_family --format=count | tr -d '\r')" = '6'
 docker compose run --rm wpcli option get page_on_front | grep -Eq '^[1-9][0-9]*$'
 docker compose run --rm wpcli eval '$front=(int)get_option("page_on_front"); $phoenix=get_page_by_path("phoenix-2100t",OBJECT,"ke_product"); $specs=get_post_meta((int)$phoenix->ID,"_ke_specs",true); $features=get_post_meta((int)$phoenix->ID,"_ke_features",true); $applications=get_post_meta((int)$phoenix->ID,"_ke_applications",true); $expected_specs=array(array("label"=>"드럼 직경","value"=>"1.94 m"),array("label"=>"드럼 길이","value"=>"6.45 m"),array("label"=>"장비 중량","value"=>"31,000 kg (옵션에 따라 상이)")); $expected_features=array("대형 투입 호퍼와 고성능 트롬멜이 연속 작업에서 안정적인 처리량을 제공합니다.","독립형 트랙 서브프레임으로 현장 기동성이 뛰어나며, 180° 방사형 미세물 컨베이어를 운전 중 원격 제어할 수 있습니다.","측면 드럼 접근 구조와 스윙아웃 엔진 크래들로 지상에서 일상 점검과 정비를 편리하게 수행할 수 있습니다."); $expected_applications=array("퇴비·바이오매스·토양 선별","임목·조경 폐기물 및 건설·철거(C&D) 폐기물 선별","골재 선별"); $tbg=get_page_by_path("tbg-630",OBJECT,"ke_product"); $tsc=get_page_by_path("tsc-80t",OBJECT,"ke_product"); $tms=get_page_by_path("tms-320",OBJECT,"ke_product"); $valid="page"===get_option("show_on_front") && "home"===get_post_field("post_name",$front) && "1"===get_option("kerex_demo_seed_version") && $expected_specs===$specs && $expected_features===$features && $expected_applications===$applications && $tbg && "중대형 바이오매스 및 임목·조경 폐기물 처리 현장을 위한 고성능 고속 파쇄기로, 높은 생산성과 편리한 정비성을 제공합니다."===get_the_excerpt($tbg) && $tsc && "TSC 80T"===$tsc->post_title && "현장 내 휠로더 사용과 자재 재취급을 줄이면서 대용량 스톡파일을 형성하는 Ecotec 트랙 장착형 컨베이어입니다."===get_the_excerpt($tsc) && !get_page_by_path("tc-424x",OBJECT,"ke_product") && $tms && "희토류 드럼 자석과 와전류 선별기를 이용해 혼합 폐기물에서 철·비철 금속을 효율적으로 회수하는 이동식 금속 선별기입니다."===get_the_excerpt($tms) && has_nav_menu("primary") && has_nav_menu("footer"); exit($valid ? 0 : 1);'
 if ! docker compose run --rm wpcli user get seed-viewer >/dev/null 2>&1; then
@@ -42,6 +42,8 @@ grep -q 'href="#main-content"' <<<"$home_html"
 grep -q '<main id="main-content"' <<<"$home_html"
 grep -q 'id="site-navigation"' <<<"$home_html"
 grep -q 'class="header-utilities"' <<<"$home_html"
+test "$(grep -o 'class="header-utility-icon"' <<<"$home_html" | wc -l)" -eq 4
+test "$(grep -o 'class="mobile-navigation-icon"' <<<"$home_html" | wc -l)" -eq 4
 for navigation_label in '제품' '적용 분야' '고객 지원' '회사 소개' '문의'; do grep -q ">$navigation_label<" <<<"$home_html"; done
 grep -q 'aria-label="검색"' <<<"$home_html"
 grep -q 'aria-label="언어 선택"' <<<"$home_html"
@@ -75,9 +77,13 @@ grep -q '폐기물 핸들러, 금속 선별기 및 모바일 컨베이어' <<<"$
 grep -q '뛰어난 정비성을 제공하여 현장 작업 조건에 최적화된 장비를 선택할 수 있습니다.' <<<"$home_html"
 ! grep -q 'Waste Handler' <<<"$home_html"
 grep -q 'ecotec-tbg-530t.png' <<<"$home_html"
-test "$(grep -o 'class="product-family-card' <<<"$home_html" | wc -l)" -eq 5
+test "$(grep -o 'class="product-family-card' <<<"$home_html" | wc -l)" -eq 6
+grep -q '>퇴비 교반기<' <<<"$home_html"
+grep -q 'tct630_01-(1).png' <<<"$home_html"
+grep -q 'href="https://terex.devfor.link/products/#family-퇴비-교반기"' <<<"$home_html"
 test "$(grep -o 'class="product-range-title-card' <<<"$home_html" | wc -l)" -eq 1
 grep -q 'site-brand__logo' <<<"$home_html"
+grep -q 'site-header--overlay' <<<"$home_html"
 grep -q 'ecotec-logo-full-colour.png' <<<"$home_html"
 grep -q 'ecotec-logo-all-white.png' <<<"$home_html"
 grep -q 'class="mobile-bottom-navigation"' <<<"$home_html"
@@ -122,6 +128,7 @@ done
 test "$(grep -Fc '본 데모의 Terex Ecotec 브랜드 및 제품 이미지는 제안 시연 목적으로만 사용되었습니다. 운영 배포 전 딜러 계약상 상표·콘텐츠·미디어 사용 권한을 반드시 확인해야 합니다.' README.md)" -eq 1
 
 products_html="$(curl --fail --silent -H 'Host: terex.devfor.link' -H 'X-Forwarded-Proto: https' http://localhost:8081/products/)"
+! grep -q 'site-header--overlay' <<<"$products_html"
 grep -q 'ecotec-logo-all-white.png' <<<"$products_html"
 grep -q 'class="mobile-bottom-navigation"' <<<"$products_html"
 grep -q 'product-overview-banner' <<<"$products_html"
@@ -213,6 +220,16 @@ grep -A3 '^\.home-video {' themes/kerex-ecotec/assets/css/components.css | grep 
 grep -q 'background: var(--color-green);' themes/kerex-ecotec/assets/css/components.css
 grep -q 'height: 3.5rem;' themes/kerex-ecotec/assets/css/components.css
 grep -q '^\.mobile-bottom-navigation {' themes/kerex-ecotec/assets/css/components.css
+grep -q 'grid-template-columns: repeat(7, minmax(0, 1fr));' themes/kerex-ecotec/assets/css/components.css
+grep -A8 '^\.family-card__media img {' themes/kerex-ecotec/assets/css/components.css | grep -q 'object-fit: contain;'
+grep -A5 '^\.site-header--overlay {' themes/kerex-ecotec/assets/css/components.css | grep -q 'background: transparent;'
+grep -A3 '^\.site-header--overlay + \.site-main {' themes/kerex-ecotec/assets/css/components.css | grep -q 'padding-top: 0;'
+grep -A12 '^\.official-primary-menu summary {' themes/kerex-ecotec/assets/css/components.css | grep -q 'padding: 1rem;'
+grep -A12 '^\.official-primary-menu summary {' themes/kerex-ecotec/assets/css/components.css | grep -q 'font-size: 0.875rem;'
+grep -A12 '^\.official-primary-menu summary {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: inherit;'
+grep -q '^\.official-primary-menu summary::after {' themes/kerex-ecotec/assets/css/components.css
+grep -A4 '^\.main-navigation \.mega-panel a {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: var(--color-black);'
+grep -A8 '^\.header-utility-icon {' themes/kerex-ecotec/assets/css/components.css | grep -q 'width: 1.25rem;'
 grep -A3 '^  \.navigation-ready \.main-navigation \.primary-menu {' themes/kerex-ecotec/assets/css/components.css | grep -q 'background: transparent;'
 grep -A4 '^\.site-brand--header {' themes/kerex-ecotec/assets/css/components.css | grep -q 'left: 2rem;'
 ! grep -q '\.home \.' themes/kerex-ecotec/assets/css/components.css

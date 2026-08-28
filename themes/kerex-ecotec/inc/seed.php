@@ -71,7 +71,7 @@ class Kerex_Seed_Command {
 	}
 
 	/**
-	 * Creates or updates the five product-family terms.
+	 * Creates or updates the six product-family terms.
 	 *
 	 * @return array<string,int> Term IDs keyed by family slug.
 	 */
@@ -82,6 +82,7 @@ class Kerex_Seed_Command {
 			'handling'   => '폐기물 핸들러',
 			'conveying'  => '이송 및 적치 컨베이어',
 			'separating' => '선별 및 금속 분리 장비',
+			'composting' => '퇴비 교반기',
 		);
 		$family_ids = array();
 
