@@ -45,12 +45,14 @@ grep -q 'class="header-utilities"' <<<"$home_html"
 test "$(grep -o 'class="header-utility-icon"' <<<"$home_html" | wc -l)" -eq 4
 test "$(grep -o 'class="mobile-navigation-icon"' <<<"$home_html" | wc -l)" -eq 4
 for navigation_label in '제품' '적용 분야' '고객 지원' '회사 소개' '문의'; do grep -q ">$navigation_label<" <<<"$home_html"; done
+for standardized_family in '선별 장비 (Screening Equipment)' '파쇄기 (Shredders)' '금속 선별기 (Metal Separator)' '퇴비 교반기 (Windrow Turners)' '머티리얼 핸들러 (Waste Handlers)' '이송 및 적치 컨베이어 (Conveyors)'; do grep -q ">$standardized_family<" <<<"$home_html"; done
 grep -q 'aria-label="검색"' <<<"$home_html"
 grep -q 'aria-label="언어 선택"' <<<"$home_html"
 grep -q 'aria-label="계정"' <<<"$home_html"
 grep -q 'aria-expanded="false"' <<<"$home_html"
 grep -q 'aria-controls="primary-menu"' <<<"$home_html"
 grep -q 'class="site-footer"' <<<"$home_html"
+test "$(grep -o 'class="social-icon"' <<<"$home_html" | wc -l)" -eq 4
 grep -q '딜러 찾기' <<<"$home_html"
 grep -q '<h2>제품</h2>' <<<"$home_html"
 grep -q '<h2>적용 분야</h2>' <<<"$home_html"
@@ -73,14 +75,14 @@ grep -q 'Ecotec에 오신 것을 환영합니다' <<<"$home_html"
 grep -q '제품 라인업' <<<"$home_html"
 grep -q 'Phoenix 2100T 현장 작업 영상' <<<"$home_html"
 grep -q '목재 가공·바이오매스·재활용 장비의 설계 및 제조 분야를 선도합니다.' <<<"$home_html"
-grep -q '폐기물 핸들러, 금속 선별기 및 모바일 컨베이어' <<<"$home_html"
+grep -q '머티리얼 핸들러, 금속 선별기 및 모바일 컨베이어' <<<"$home_html"
 grep -q '뛰어난 정비성을 제공하여 현장 작업 조건에 최적화된 장비를 선택할 수 있습니다.' <<<"$home_html"
 ! grep -q 'Waste Handler' <<<"$home_html"
 grep -q 'ecotec-tbg-530t.png' <<<"$home_html"
 test "$(grep -o 'class="product-family-card' <<<"$home_html" | wc -l)" -eq 6
-grep -q '>퇴비 교반기<' <<<"$home_html"
+grep -q '>퇴비 교반기 (Windrow Turners)<' <<<"$home_html"
 grep -q 'tct630_01-(1).png' <<<"$home_html"
-grep -q 'href="https://terex.devfor.link/products/#family-퇴비-교반기"' <<<"$home_html"
+grep -q 'href="https://terex.devfor.link/products/#family-composting"' <<<"$home_html"
 test "$(grep -o 'class="product-range-title-card' <<<"$home_html" | wc -l)" -eq 1
 grep -q 'site-brand__logo' <<<"$home_html"
 grep -q 'site-header--overlay' <<<"$home_html"
@@ -137,9 +139,10 @@ grep -q 'class="product-family-section' <<<"$products_html"
 grep -q 'class="product-family-rail"' <<<"$products_html"
 grep -q 'href="#main-content"' <<<"$products_html"
 grep -q '<main id="main-content"' <<<"$products_html"
-for family_heading in '스크리닝' '파쇄기' '금속 선별' '퇴비 교반기' '머티리얼 핸들러' '컨베이어'; do
+for family_heading in '선별 장비 (Screening Equipment)' '파쇄기 (Shredders)' '금속 선별기 (Metal Separator)' '퇴비 교반기 (Windrow Turners)' '머티리얼 핸들러 (Waste Handlers)' '이송 및 적치 컨베이어 (Conveyors)'; do
 	grep -q ">$family_heading<" <<<"$products_html"
 done
+for family_slug in screening shredding separating composting handling conveying; do grep -q "id=\"family-$family_slug\"" <<<"$products_html"; done
 test "$(grep -o 'class="official-product-card' <<<"$products_html" | wc -l)" -ge 12
 test -z "$(grep -oE 'id="[^"]+"' <<<"$products_html" | sort | uniq -d)"
 grep -q 'TSC 80T' <<<"$products_html"
@@ -242,6 +245,9 @@ grep -q 'cleanup_conditional_product' tests/smoke.sh
 grep -q 'filemtime( \$asset )' themes/kerex-ecotec/inc/setup.php
 grep -q "kerex-video-modal" themes/kerex-ecotec/inc/setup.php
 grep -q 'Escape' themes/kerex-ecotec/assets/js/video-modal.js
+grep -q 'mouseenter' themes/kerex-ecotec/assets/js/navigation.js
+grep -q 'mouseleave' themes/kerex-ecotec/assets/js/navigation.js
+grep -q "matchMedia('(min-width: 64rem)')" themes/kerex-ecotec/assets/js/navigation.js
 
 empty_product_id=''
 cleanup_conditional_product() {

@@ -77,12 +77,12 @@ class Kerex_Seed_Command {
 	 */
 	private function seed_families(): array {
 		$family_names = array(
-			'shredding'  => '파쇄 장비',
-			'screening'  => '선별 장비',
-			'handling'   => '폐기물 핸들러',
-			'conveying'  => '이송 및 적치 컨베이어',
-			'separating' => '선별 및 금속 분리 장비',
-			'composting' => '퇴비 교반기',
+			'shredding'  => '파쇄기 (Shredders)',
+			'screening'  => '선별 장비 (Screening Equipment)',
+			'handling'   => '머티리얼 핸들러 (Waste Handlers)',
+			'conveying'  => '이송 및 적치 컨베이어 (Conveyors)',
+			'separating' => '금속 선별기 (Metal Separator)',
+			'composting' => '퇴비 교반기 (Windrow Turners)',
 		);
 		$family_ids = array();
 

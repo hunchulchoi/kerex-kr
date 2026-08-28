@@ -25,16 +25,16 @@ $cookie_url     = 'https://www.terex.com/ecotec/en/terms-privacy/cookie-notice';
 				<img class="site-brand__logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/ecotec-logo-full-colour.png' ); ?>" alt="<?php esc_attr_e( 'Terex Ecotec', 'kerex-ecotec' ); ?>" width="300" height="57">
 			</a>
 			<ul class="social-links" aria-label="<?php esc_attr_e( 'Terex Ecotec 공식 소셜 미디어', 'kerex-ecotec' ); ?>">
-				<li><a href="https://www.facebook.com/TerexEcotec/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-				<li><a href="https://www.instagram.com/terexecotec/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-				<li><a href="https://www.youtube.com/user/TerexEnviroEquip" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-				<li><a href="https://www.linkedin.com/company/terex-ecotec-/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+				<li><a href="https://www.facebook.com/TerexEcotec/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 8h3V4.2c-.5-.1-2.1-.2-4-.2-3.9 0-6.5 2.4-6.5 6.8V14H3v4h3.5v10h4.3V18h3.6l.6-4h-4.2v-2.8C10.8 10 11.1 8 14 8Z" transform="scale(.75) translate(4 -2)"/></svg></a></li>
+				<li><a href="https://www.instagram.com/terexecotec/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none"/><circle cx="12" cy="12" r="4.2" fill="none"/><circle class="social-icon__dot" cx="17.5" cy="6.5" r="1"/></svg></a></li>
+				<li><a href="https://www.youtube.com/user/TerexEnviroEquip" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 7.2a2.8 2.8 0 0 0-2-2C17.2 4.7 12 4.7 12 4.7s-5.2 0-7 .5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2.5 12 29 29 0 0 0 3 16.8a2.8 2.8 0 0 0 2 2c1.8.5 7 .5 7 .5s5.2 0 7-.5a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .5-4.8 29 29 0 0 0-.5-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z"/></svg></a></li>
+				<li><a href="https://www.linkedin.com/company/terex-ecotec-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.2 8.2H1.6V20h3.6V8.2ZM3.4 2.4a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM20 13.2c0-3.6-1.9-5.3-4.5-5.3-2.1 0-3 1.1-3.5 1.9V8.2H8.4V20H12v-5.8c0-1.5.3-3 2.2-3 1.9 0 1.9 1.8 1.9 3.1V20h3.6l.3-6.8Z"/></svg></a></li>
 			</ul>
 		</div>
 
 		<nav class="footer-navigation" aria-label="<?php esc_attr_e( '푸터 메뉴', 'kerex-ecotec' ); ?>">
 			<h2><?php esc_html_e( '제품', 'kerex-ecotec' ); ?></h2>
-			<ul id="footer-menu" class="footer-menu"><li><a href="<?php echo esc_url( $products_url ); ?>"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-머티리얼-핸들러"><?php esc_html_e( '머티리얼 핸들러', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-컨베이어"><?php esc_html_e( '컨베이어', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-금속-선별"><?php esc_html_e( '금속 선별', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-퇴비-교반기"><?php esc_html_e( '퇴비 교반기', 'kerex-ecotec' ); ?></a></li></ul>
+			<ul id="footer-menu" class="footer-menu"><li><a href="<?php echo esc_url( $products_url ); ?>"><?php esc_html_e( '제품 라인업', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-screening"><?php esc_html_e( '선별 장비', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-shredding"><?php esc_html_e( '파쇄기', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-separating"><?php esc_html_e( '금속 선별기', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-composting"><?php esc_html_e( '퇴비 교반기', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-handling"><?php esc_html_e( '머티리얼 핸들러', 'kerex-ecotec' ); ?></a></li><li><a href="<?php echo esc_url( $products_url ); ?>#family-conveying"><?php esc_html_e( '이송 및 적치 컨베이어', 'kerex-ecotec' ); ?></a></li></ul>
 		</nav>
 
 		<div class="footer-links">

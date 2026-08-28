@@ -40,7 +40,7 @@ $family_config = array(
 		'label' => 'WINDROW TURNERS',
 		'image' => 'https://www.terex.com/images/librariesprovider6/product-images/tct630_01-(1).png?sfvrsn=3b960ce8_4',
 		'height' => 390,
-		'url' => $products_url . '#family-퇴비-교반기',
+		'url' => $products_url . '#family-composting',
 	),
 );
 
@@ -75,7 +75,7 @@ foreach ( $products_query->posts as $product ) {
 				<p class="eyebrow"><?php esc_html_e( 'SHREDDING · SCREENING · HANDLING · SEPARATING · CONVEYING', 'kerex-ecotec' ); ?></p>
 				<h2 id="home-intro-title" class="section-heading"><?php esc_html_e( 'Ecotec에 오신 것을 환영합니다', 'kerex-ecotec' ); ?></h2>
 				<div class="home-intro__body">
-					<p><?php esc_html_e( 'Ecotec은 목재 가공·바이오매스·재활용 장비의 설계 및 제조 분야를 선도합니다. 현장의 요구를 바탕으로 개발한 제품군은 저속·중속·고속 파쇄기부터 트롬멜 및 재활용 스크린, 폐기물 핸들러, 금속 선별기 및 모바일 컨베이어까지 폭넓게 구성됩니다.', 'kerex-ecotec' ); ?></p>
+					<p><?php esc_html_e( 'Ecotec은 목재 가공·바이오매스·재활용 장비의 설계 및 제조 분야를 선도합니다. 현장의 요구를 바탕으로 개발한 제품군은 저속·중속·고속 파쇄기부터 트롬멜 및 재활용 스크린, 머티리얼 핸들러, 금속 선별기 및 모바일 컨베이어까지 폭넓게 구성됩니다.', 'kerex-ecotec' ); ?></p>
 					<p><?php esc_html_e( '혁신적인 장비는 높은 처리량과 효율, 낮은 운영비, 뛰어난 정비성을 제공하여 현장 작업 조건에 최적화된 장비를 선택할 수 있습니다.', 'kerex-ecotec' ); ?></p>
 				</div>
 			</div>
