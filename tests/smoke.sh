@@ -234,6 +234,7 @@ grep -A12 '^\.official-primary-menu summary {' themes/kerex-ecotec/assets/css/co
 grep -A12 '^\.official-primary-menu summary {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: inherit;'
 grep -q '^\.official-primary-menu summary::after {' themes/kerex-ecotec/assets/css/components.css
 grep -A4 '^\.main-navigation \.mega-panel a {' themes/kerex-ecotec/assets/css/components.css | grep -q 'color: var(--color-black);'
+grep -q '^\.mega-panel { position: absolute; top: 100%;' themes/kerex-ecotec/assets/css/components.css
 grep -A8 '^\.header-utility-icon {' themes/kerex-ecotec/assets/css/components.css | grep -q 'width: 1.25rem;'
 grep -A3 '^  \.navigation-ready \.main-navigation \.primary-menu {' themes/kerex-ecotec/assets/css/components.css | grep -q 'background: transparent;'
 grep -A4 '^\.site-brand--header {' themes/kerex-ecotec/assets/css/components.css | grep -q 'left: 2rem;'

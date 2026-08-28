@@ -1087,7 +1087,7 @@ a {
   transform: translateY(0.15rem) rotate(225deg);
 }
 
-.mega-panel { position: absolute; top: calc(100% + 1rem); left: 0; z-index: 20; display: grid; min-width: 15rem; gap: 0.25rem; padding: 1rem; color: #222; border-radius: 0 0 0.75rem 0.75rem; background: #fff; box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 15%); }
+.mega-panel { position: absolute; top: 100%; left: 0; z-index: 20; display: grid; min-width: 15rem; gap: 0.25rem; padding: 1rem; color: #222; border-radius: 0 0 0.75rem 0.75rem; background: #fff; box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 15%); }
 .mega-panel a { padding: 0.65rem; color: inherit; white-space: nowrap; }
 
 .main-navigation .mega-panel a {
