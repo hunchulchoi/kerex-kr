@@ -3,6 +3,7 @@
 .env
 dist/
 *.zip
+*.sql
 .DS_Store
 Thumbs.db
 .idea/

@@ -75,7 +75,7 @@ The command recreates `dist/kerex-ecotec.zip` from `themes/kerex-ecotec`, exclud
 
 ```text
 bin/                       Bootstrap and package commands
-compose.yaml               WordPress, MariaDB, and WP-CLI services
+compose.yaml               WordPress and WP-CLI services (uses shared MariaDB)
 themes/kerex-ecotec/       Installable WordPress theme
 tests/smoke.sh             Docker-backed functional checks
 artifacts/screenshots/     Reserved visual verification evidence

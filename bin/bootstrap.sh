@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-docker compose up -d db wordpress
+docker compose up -d wordpress
 docker compose run --rm wpcli core install \
   --url=https://terex.devfor.link --title='Ecotec 한국어 안내' \
   --admin_user=admin --admin_password=kerex-demo-2026 \
