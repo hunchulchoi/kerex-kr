@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure zip is installed
+        run: command -v zip >/dev/null || { sudo apt-get update && sudo apt-get install -y zip; }
+
+      - name: Run theme checks
+        run: bash tests/theme-foundation-checks.sh
+
+      - name: Package theme
+        run: bash bin/package-theme.sh
+
+      - name: Create release and upload theme zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          api="${GITHUB_API_URL%/}/repos/${GITHUB_REPOSITORY}"
+          auth="Authorization: token ${GITHUB_TOKEN}"
+
+          if ! rel=$(curl -fsS -X POST -H "$auth" -H "Content-Type: application/json" \
+              -d "{\"tag_name\":\"${GITHUB_REF_NAME}\",\"name\":\"${GITHUB_REF_NAME}\",\"draft\":false,\"prerelease\":false}" \
+              "$api/releases"); then
+            rel=$(curl -fsS -H "$auth" "$api/releases/tags/${GITHUB_REF_NAME}")
+          fi
+
+          rel_id=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(0,"utf8")).id)' <<<"$rel")
+          test -n "$rel_id" && [ "$rel_id" != "undefined" ]
+
+          curl -fsS -X POST -H "$auth" \
+            -F "attachment=@dist/kerex-ecotec.zip" \
+            "$api/releases/${rel_id}/assets?name=kerex-ecotec.zip"

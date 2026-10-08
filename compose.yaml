@@ -2,7 +2,8 @@ services:
   wordpress:
     image: wordpress:6.8.2-php8.2-apache
     container_name: kerex_wordpress
-    restart: unless-stopped
+    restart: "no"
+    stop_grace_period: 30s
     ports:
       - "${WP_PORT:-8081}:80"
     environment:
@@ -15,11 +16,18 @@ services:
       - traefik_default
       - mariadb_default
     labels:
+      sablier.enable: "true"
+      sablier.group: "terex"
       traefik.enable: "true"
+      traefik.docker.allownonrunning: "true"
+      traefik.docker.network: "${TRAEFIK_NETWORK:-traefik_default}"
       traefik.http.routers.terex.rule: "Host(`${TRAEFIK_HOST:-terex.devfor.link}`)"
       traefik.http.routers.terex.entrypoints: "web,websecure"
+      traefik.http.routers.terex.tls: "true"
+      traefik.http.routers.terex.tls.certresolver: "letsencrypt"
+      traefik.http.routers.terex.service: "terex"
+      traefik.http.routers.terex.middlewares: "crowdsec-bouncer@file,global-ratelimit@file,sablier-terex@file"
       traefik.http.services.terex.loadbalancer.server.port: "80"
-      traefik.docker.network: "${TRAEFIK_NETWORK:-traefik_default}"
     volumes:
       - wordpress_data:/var/www/html
       - "${THEME_PATH:-/home/choi/project/workspace/kerex/themes/kerex-ecotec}:/var/www/html/wp-content/themes/kerex-ecotec"
