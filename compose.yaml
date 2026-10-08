@@ -30,7 +30,7 @@ services:
       traefik.http.services.terex.loadbalancer.server.port: "80"
     volumes:
       - wordpress_data:/var/www/html
-      - "${THEME_PATH:-/home/choi/project/workspace/kerex/themes/kerex-ecotec}:/var/www/html/wp-content/themes/kerex-ecotec"
+      - "${THEME_PATH:-/home/choi/workspace/project/kerex/themes/kerex-ecotec}:/var/www/html/wp-content/themes/kerex-ecotec"
 
   wpcli:
     image: wordpress:cli-2.12-php8.2
@@ -46,7 +46,7 @@ services:
       - mariadb_default
     volumes:
       - wordpress_data:/var/www/html
-      - "${THEME_PATH:-/home/choi/project/workspace/kerex/themes/kerex-ecotec}:/var/www/html/wp-content/themes/kerex-ecotec"
+      - "${THEME_PATH:-/home/choi/workspace/project/kerex/themes/kerex-ecotec}:/var/www/html/wp-content/themes/kerex-ecotec"
 
 volumes:
   wordpress_data:
