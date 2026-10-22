@@ -6,7 +6,7 @@
 
 **Architecture:** A custom classic WordPress theme owns markup, styling, content registration, and demo seeding without a page builder. WordPress stores products in `ke_product`, groups them with `ke_product_family`, and renders their specification metadata through focused templates; Docker Compose and WP-CLI make the same result reproducible from an empty database.
 
-**Tech Stack:** WordPress 6.8 PHP 8.2 Apache image, MariaDB 11.4, WP-CLI 2, PHP, vanilla CSS and JavaScript, Docker Compose, Bash smoke tests, Playwright CLI for browser verification
+**Tech Stack:** WordPress 7.1 PHP 8.4 Apache image, MariaDB 11.4, WP-CLI 2, PHP, vanilla CSS and JavaScript, Docker Compose, Bash smoke tests, Playwright CLI for browser verification
 
 **Spec:** `docs/superpowers/specs/2026-08-27-ecotec-wordpress-mvp-design.md`
 
@@ -80,7 +80,7 @@ Expected: FAIL because `compose.yaml` and the services do not exist.
 
 - [ ] **Step 3: Add pinned services and bootstrap command**
 
-Create Compose services using `mariadb:11.4`, `wordpress:6.8.2-php8.4-apache`, and `wordpress:cli-2.12-php8.4`. Mount `./themes/kerex-ecotec` at `/var/www/html/wp-content/themes/kerex-ecotec`, expose `8080:80`, add a MariaDB health check, and make both WordPress services depend on the healthy database.
+Create Compose services using `mariadb:11.4`, `wordpress:7.1-php8.4-apache`, and `wordpress:cli-2.12-php8.4`. Mount `./themes/kerex-ecotec` at `/var/www/html/wp-content/themes/kerex-ecotec`, expose `8080:80`, add a MariaDB health check, and make both WordPress services depend on the healthy database.
 
 Implement `bin/bootstrap.sh` with these exact operations:
 
