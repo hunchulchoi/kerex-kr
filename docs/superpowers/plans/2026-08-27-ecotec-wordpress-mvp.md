@@ -80,7 +80,7 @@ Expected: FAIL because `compose.yaml` and the services do not exist.
 
 - [ ] **Step 3: Add pinned services and bootstrap command**
 
-Create Compose services using `mariadb:11.4`, `wordpress:6.8.2-php8.2-apache`, and `wordpress:cli-2.12-php8.2`. Mount `./themes/kerex-ecotec` at `/var/www/html/wp-content/themes/kerex-ecotec`, expose `8080:80`, add a MariaDB health check, and make both WordPress services depend on the healthy database.
+Create Compose services using `mariadb:11.4`, `wordpress:6.8.2-php8.4-apache`, and `wordpress:cli-2.12-php8.4`. Mount `./themes/kerex-ecotec` at `/var/www/html/wp-content/themes/kerex-ecotec`, expose `8080:80`, add a MariaDB health check, and make both WordPress services depend on the healthy database.
 
 Implement `bin/bootstrap.sh` with these exact operations:
 
